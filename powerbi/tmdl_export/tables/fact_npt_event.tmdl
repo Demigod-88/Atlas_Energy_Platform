@@ -1,0 +1,111 @@
+/// Grain: NPT event. Cost impact is an estimate (documented assumption).
+table fact_npt_event
+	lineageTag: f81f0add-9a33-4fb0-8d0c-b0cbd74a3cef
+
+	column npt_id
+		dataType: string
+		isHidden
+		lineageTag: e0317827-d778-429d-8d94-f54bc1e3e506
+		summarizeBy: none
+		sourceColumn: npt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column well_id
+		dataType: string
+		isHidden
+		lineageTag: f08b4022-7c4e-4c14-a204-77df33f4220a
+		summarizeBy: none
+		sourceColumn: well_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase_code
+		dataType: string
+		isHidden
+		lineageTag: 3cbfffa6-ba2f-4bf8-b81f-b9f145850e2a
+		summarizeBy: none
+		sourceColumn: phase_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: 147b1d9c-cb14-4835-9f3e-19840a0e79c2
+		summarizeBy: none
+		sourceColumn: drillship_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: de21fdd5-e8b8-4e6f-89e3-95afb97d8d63
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_ts_utc
+		dataType: dateTime
+		lineageTag: 6f84b413-ef28-4bd5-9177-8b466fa23e52
+		summarizeBy: none
+		sourceColumn: start_ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_ts_utc
+		dataType: dateTime
+		lineageTag: ec564f63-27e2-4ca2-82c9-60805eb037b8
+		summarizeBy: none
+		sourceColumn: end_ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column hours
+		dataType: decimal
+		lineageTag: 03a0f193-6572-41d9-9045-30fe707a5d78
+		summarizeBy: sum
+		sourceColumn: hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column cause_category
+		dataType: string
+		isHidden
+		lineageTag: bf339842-e9c0-4a23-ac65-06b3585f64e2
+		summarizeBy: none
+		sourceColumn: cause_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: b2ff2a82-1ced-4ec9-88a5-ec7d0f561c53
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column linked_npt_id
+		dataType: string
+		lineageTag: ba1108bc-a94e-4624-83c2-36745a5f79c3
+		summarizeBy: none
+		sourceColumn: linked_npt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_cost_impact_usd
+		dataType: decimal
+		lineageTag: 389910be-e0ad-45aa-876d-3d43b4b8b045
+		summarizeBy: sum
+		sourceColumn: estimated_cost_impact_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_npt_event = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_npt_event"]}[Data], R = Table.SelectColumns(T,{"npt_id","well_id","phase_code","drillship_id","event_date","start_ts_utc","end_ts_utc","hours","cause_category","equipment_id","linked_npt_id","estimated_cost_impact_usd"}) in R
+

@@ -1,0 +1,13 @@
+atlas_gold:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('PG_HOST', 'localhost') }}"
+      port: "{{ env_var('PG_PORT', '5432') | int }}"
+      user: "{{ env_var('PG_USER', 'de_user') }}"
+      password: "{{ env_var('PG_PASSWORD') }}"
+      dbname: "{{ env_var('ATLAS_DB', 'atlas') }}"
+      schema: public
+      threads: "{{ env_var('DBT_THREADS', '1') | int }}"
+      connect_timeout: 10

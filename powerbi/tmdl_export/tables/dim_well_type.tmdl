@@ -1,0 +1,13 @@
+table dim_well_type
+	lineageTag: cef035a6-8028-4992-9fad-4f0e75442f24
+
+	column well_type
+		dataType: string
+		isKey
+		lineageTag: ab9b6117-9eb5-417b-8bfa-aa8a1a5f223e
+		sourceColumn: well_type
+
+	partition dim_well_type = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_well_type"]}[Data], R = Table.SelectColumns(T,{"well_type"}) in R
+

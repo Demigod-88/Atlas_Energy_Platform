@@ -1,0 +1,61 @@
+/// Grain: engine x day. C-MAPSS repurposed (real, re-dated).
+table fact_rig_engine_health
+	lineageTag: 35746084-941c-4025-8899-fc722ab4e421
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: de781dfc-5e9f-43cc-9cb2-f88bcdec91a6
+		sourceColumn: equipment_id
+
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: e46544b5-c86f-45f0-a060-4efc7f391fa2
+		sourceColumn: drillship_id
+
+	column engine_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a69da5e1-b66f-415d-85c0-686c8ac293ab
+		sourceColumn: engine_date
+
+	column run_no
+		dataType: int64
+		lineageTag: 761c9845-7a9b-44b7-9680-4ad84b70c695
+		summarizeBy: none
+		sourceColumn: run_no
+
+	column cycle
+		dataType: int64
+		lineageTag: 3a6acd9b-ca69-422f-882b-37b07d76e698
+		summarizeBy: none
+		sourceColumn: cycle
+
+	column health_index
+		dataType: double
+		lineageTag: 88587d39-663f-46a0-830c-a507fcfd76c8
+		summarizeBy: none
+		sourceColumn: health_index
+
+	column actual_rul_cycles
+		dataType: int64
+		lineageTag: 966c1253-931b-45b9-bd87-b2d4991c63a4
+		summarizeBy: none
+		sourceColumn: actual_rul_cycles
+
+	column predicted_rul_cycles
+		dataType: int64
+		lineageTag: ce031262-c1a5-4778-bc59-270079c2497e
+		summarizeBy: none
+		sourceColumn: predicted_rul_cycles
+
+	column alert_level
+		dataType: string
+		lineageTag: 8f3922bb-f3c8-4c60-b1db-525c3046cb09
+		sourceColumn: alert_level
+
+	partition fact_rig_engine_health = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_rig_engine_health"]}[Data], R = Table.SelectColumns(T,{"equipment_id","drillship_id","engine_date","run_no","cycle","health_index","actual_rul_cycles","predicted_rul_cycles","alert_level"}) in R
+

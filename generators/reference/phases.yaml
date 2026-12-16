@@ -1,0 +1,30 @@
+# Phase catalogue (D05). Source: SYNTHETIC_DATA_SPEC.md Section 4. Baseline = 1-zone design.
+# Costs in $k. Rig and spread costs are derived from hours, so they are not listed here.
+# sequence_no is the execution order across all 24 phases (drilling first, then completion).
+# CMP-09 applies to injectors only (I-04). Zone effects live in config.yaml.
+
+phases:
+  - {code: DRL-01, name: Moving in,                  category: DRILLING,   sequence_no: 1,  p50_hours: 48,  services_kusd: 150,  materials_kusd: 0,    logistics_kusd: 250, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-02, name: Running conductor,          category: DRILLING,   sequence_no: 2,  p50_hours: 14,  services_kusd: 120,  materials_kusd: 600,  logistics_kusd: 60,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-03, name: Jetting conductor,          category: DRILLING,   sequence_no: 3,  p50_hours: 20,  services_kusd: 80,   materials_kusd: 0,    logistics_kusd: 40,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-04, name: Drill surface hole,         category: DRILLING,   sequence_no: 4,  p50_hours: 40,  services_kusd: 500,  materials_kusd: 250,  logistics_kusd: 120, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-05, name: Run surface casing,         category: DRILLING,   sequence_no: 5,  p50_hours: 30,  services_kusd: 400,  materials_kusd: 1800, logistics_kusd: 100, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-06, name: Run BOP,                    category: DRILLING,   sequence_no: 6,  p50_hours: 48,  services_kusd: 200,  materials_kusd: 0,    logistics_kusd: 100, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-07, name: Drill 16" hole,             category: DRILLING,   sequence_no: 7,  p50_hours: 90,  services_kusd: 1100, materials_kusd: 450,  logistics_kusd: 200, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-08, name: Run 13-3/8" casing,         category: DRILLING,   sequence_no: 8,  p50_hours: 36,  services_kusd: 450,  materials_kusd: 2000, logistics_kusd: 100, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-09, name: Drill 12-1/4" hole,         category: DRILLING,   sequence_no: 9,  p50_hours: 150, services_kusd: 2000, materials_kusd: 700,  logistics_kusd: 300, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-10, name: Run 9-5/8" casing,          category: DRILLING,   sequence_no: 10, p50_hours: 48,  services_kusd: 600,  materials_kusd: 2200, logistics_kusd: 120, applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-11, name: Set bridge plug,            category: DRILLING,   sequence_no: 11, p50_hours: 16,  services_kusd: 250,  materials_kusd: 300,  logistics_kusd: 40,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: DRL-12, name: Hop/pull BOP,               category: DRILLING,   sequence_no: 12, p50_hours: 36,  services_kusd: 150,  materials_kusd: 0,    logistics_kusd: 120, applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-01, name: Install subsea Christmas tree,                    category: COMPLETION, sequence_no: 13, p50_hours: 24, services_kusd: 600,  materials_kusd: 7500, logistics_kusd: 200, applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-02, name: Move rig from SHZ, land and latch BOP,            category: COMPLETION, sequence_no: 14, p50_hours: 36, services_kusd: 200,  materials_kusd: 0,    logistics_kusd: 200, applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-03, name: Recover shallow bridge plug,                      category: COMPLETION, sequence_no: 15, p50_hours: 12, services_kusd: 200,  materials_kusd: 0,    logistics_kusd: 40,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-04, name: Wellbore cleanup to PBTD,                         category: COMPLETION, sequence_no: 16, p50_hours: 40, services_kusd: 600,  materials_kusd: 300,  logistics_kusd: 80,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-05, name: TCP shoot and pull,                               category: COMPLETION, sequence_no: 17, p50_hours: 36, services_kusd: 900,  materials_kusd: 500,  logistics_kusd: 80,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-06, name: Post-perforating drift run / CBP recovery,        category: COMPLETION, sequence_no: 18, p50_hours: 30, services_kusd: 350,  materials_kusd: 100,  logistics_kusd: 60,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-07, name: Run smart completion assemblies and tubing,      category: COMPLETION, sequence_no: 19, p50_hours: 96, services_kusd: 1200, materials_kusd: 6500, logistics_kusd: 150, applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-08, name: Install, run and test tubing hanger,              category: COMPLETION, sequence_no: 20, p50_hours: 24, services_kusd: 300,  materials_kusd: 900,  logistics_kusd: 60,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-09, name: Well injectivity tests,                           category: COMPLETION, sequence_no: 21, p50_hours: 30, services_kusd: 700,  materials_kusd: 0,    logistics_kusd: 80,  applies_to_types: [WI, GI]}
+  - {code: CMP-10, name: Well suspension,                                  category: COMPLETION, sequence_no: 22, p50_hours: 14, services_kusd: 200,  materials_kusd: 250,  logistics_kusd: 40,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-11, name: Unlatch BOP,                                      category: COMPLETION, sequence_no: 23, p50_hours: 12, services_kusd: 80,   materials_kusd: 0,    logistics_kusd: 40,  applies_to_types: [OP, GP, WI, GI]}
+  - {code: CMP-12, name: Move back to SHZ,                                 category: COMPLETION, sequence_no: 24, p50_hours: 24, services_kusd: 100,  materials_kusd: 0,    logistics_kusd: 150, applies_to_types: [OP, GP, WI, GI]}

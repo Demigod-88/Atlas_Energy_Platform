@@ -1,0 +1,20 @@
+select
+    well_version_id,
+    well_id,
+    field_id,
+    campaign_id,
+    sequence_in_campaign,
+    well_name,
+    well_type,
+    completion_design,
+    zone_count,
+    target_depth_m,
+    planned_first_rate_date,
+    actual_first_rate_date,
+    planned_initial_rate,
+    rate_unit,
+    lifecycle_status,
+    valid_from_ts,
+    valid_to_ts,
+    is_current
+from {{ ref('src_dim_well_scd2') }}

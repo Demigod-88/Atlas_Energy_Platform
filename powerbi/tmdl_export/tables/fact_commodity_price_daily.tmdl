@@ -1,0 +1,20 @@
+table fact_commodity_price_daily
+	lineageTag: 5d9a2898-77bb-4190-9fcb-aaca830402f7
+
+	column price_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 51f50f31-6426-4256-877b-81b0d350869b
+		sourceColumn: price_date
+
+	column brent_usd_per_bbl
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 8d3c4325-4ecb-42a3-8a75-a21535330345
+		summarizeBy: none
+		sourceColumn: brent_usd_per_bbl
+
+	partition fact_commodity_price_daily = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_commodity_price_daily"]}[Data], R = Table.SelectColumns(T,{"price_date","brent_usd_per_bbl"}) in R
+

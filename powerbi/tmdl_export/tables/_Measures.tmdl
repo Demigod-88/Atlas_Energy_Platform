@@ -1,0 +1,221 @@
+/// Holder table for all DAX measures. Do not add data here.
+table _Measures
+	lineageTag: 71e65328-51ec-4dd9-9137-0863692bb6ed
+
+	measure 'Planned Hours' = SUM(fact_phase_performance[planned_hours_p50])
+		formatString: #,0.0
+		displayFolder: 1 Time
+		lineageTag: 0960c386-574a-4349-a524-869c52b50c46
+
+	measure 'Actual Hours' = SUM(fact_phase_performance[actual_hours])
+		formatString: #,0.0
+		displayFolder: 1 Time
+		lineageTag: 89565e2a-4880-4e08-af16-baf5f09b1b50
+
+	measure 'Time Variance Hours' = [Actual Hours] - [Planned Hours]
+		formatString: #,0.0;-#,0.0
+		displayFolder: 1 Time
+		lineageTag: 8749c08e-37ab-4843-bc07-da02020c2c40
+
+	measure 'Hours Overrun %' = DIVIDE([Time Variance Hours], [Planned Hours])
+		formatString: 0.0%
+		displayFolder: 1 Time
+		lineageTag: b715e0c3-9bf5-411c-bd88-3ac68b965336
+
+	/// Rig performance / learning-curve input. Plan already includes field, well-type and design multipliers, so the ratio is comparable across wells. Use with sequence_in_campaign for the learning curve.
+	measure 'Hours Ratio (Actual/Plan)' = DIVIDE([Actual Hours], [Planned Hours])
+		formatString: 0.000
+		displayFolder: 1 Time
+		lineageTag: 421656a6-01d1-48a6-9574-a10bf717eb52
+
+	measure 'P50 Attainment %' = VAR d = FILTER(fact_phase_performance, NOT ISBLANK(fact_phase_performance[actual_hours])) RETURN DIVIDE(SUMX(d, IF(fact_phase_performance[actual_hours] <= fact_phase_performance[planned_hours_p50], 1, 0)), COUNTROWS(d))
+		formatString: 0.0%
+		displayFolder: 1 Time
+		lineageTag: b9eb4c85-9698-477b-8aa3-99a4be66c2ec
+
+	measure 'P90 Attainment %' = VAR d = FILTER(fact_phase_performance, NOT ISBLANK(fact_phase_performance[actual_hours])) RETURN DIVIDE(SUMX(d, IF(fact_phase_performance[actual_hours] <= fact_phase_performance[planned_hours_p90], 1, 0)), COUNTROWS(d))
+		formatString: 0.0%
+		displayFolder: 1 Time
+		lineageTag: bb6a81ce-7a6c-42da-aa62-2e48639d60b2
+
+	measure 'AFE Cost' = SUM(fact_phase_performance[afe_usd])
+		formatString: $#,0
+		displayFolder: 2 Cost
+		lineageTag: 6b87e18d-dbf7-4e3f-97f5-4c2f0625b9f7
+
+	measure 'WCE Cost' = SUM(fact_phase_performance[wce_latest_usd])
+		formatString: $#,0
+		displayFolder: 2 Cost
+		lineageTag: ff3b5a4a-f73a-47a7-9fb0-3d0467c28dbd
+
+	measure 'Actual Cost' = SUM(fact_phase_performance[actual_cost_usd])
+		formatString: $#,0
+		displayFolder: 2 Cost
+		lineageTag: 3e4b92eb-b0cf-4b8b-995b-2c56bb9148d7
+
+	measure 'Cost Variance' = [Actual Cost] - [AFE Cost]
+		formatString: $#,0;-$#,0
+		displayFolder: 2 Cost
+		lineageTag: 00d6d4e4-9c94-4470-a265-5b57ad0abbf1
+
+	measure 'Forecast Variance (WCE - AFE)' = [WCE Cost] - [AFE Cost]
+		formatString: $#,0;-$#,0
+		displayFolder: 2 Cost
+		lineageTag: a64cd865-cf4e-4c73-a57a-acb3a1dcce26
+
+	measure 'Cost Variance %' = DIVIDE([Cost Variance], [AFE Cost])
+		formatString: 0.0%
+		displayFolder: 2 Cost
+		lineageTag: f04eea1b-e6ac-4109-855f-c623184ca6cb
+
+	measure 'Time Effect' = SUM(fact_phase_performance[time_effect_usd])
+		formatString: $#,0;-$#,0
+		displayFolder: 3 Variance decomposition
+		lineageTag: 17c2b805-8b8a-4a74-bf5d-577c4300e484
+
+	measure 'Rate Effect' = SUM(fact_phase_performance[rate_effect_usd])
+		formatString: $#,0;-$#,0
+		displayFolder: 3 Variance decomposition
+		lineageTag: e7573e5c-fd4d-4341-9108-3883e0a19bcc
+
+	measure 'Other Effect' = SUM(fact_phase_performance[other_effect_usd])
+		formatString: $#,0;-$#,0
+		displayFolder: 3 Variance decomposition
+		lineageTag: a9982c36-386b-48d8-98bf-e11df54c7bfe
+
+	/// Must be 0.00 at every grain (invariant I-07).
+	measure 'Cost Variance Reconciliation' = ROUND([Cost Variance] - [Time Effect] - [Rate Effect] - [Other Effect], 2)
+		formatString: $#,0.00;-$#,0.00
+		displayFolder: 3 Variance decomposition
+		lineageTag: 75aa4328-9e6e-42da-a9f8-7710b6180fc6
+
+	/// Average absolute % error of WCE snapshots vs final actual. Slice by completion_bucket.
+	measure 'WCE Abs % Error' = AVERAGE(fact_wce_snapshot[wce_absolute_pct_error])
+		formatString: 0.0%
+		displayFolder: 4 WCE accuracy
+		lineageTag: 3bfb3321-a23e-4827-bb1d-41433d5fdd2c
+
+	measure 'WCE Absolute Error' = SUMX(fact_wce_snapshot, ABS(fact_wce_snapshot[wce_error_usd]))
+		formatString: $#,0
+		displayFolder: 4 WCE accuracy
+		lineageTag: aff485a1-6c53-461e-bf85-613d5d2ef511
+
+	measure 'NPT Hours' = SUM(fact_npt_event[hours])
+		formatString: #,0.0
+		displayFolder: 5 NPT
+		lineageTag: 58121ab7-fd81-4d0a-9d47-9312d8363d10
+
+	/// Estimate, built on documented assumptions.
+	measure 'NPT Cost Impact (est.)' = SUM(fact_npt_event[estimated_cost_impact_usd])
+		formatString: $#,0
+		displayFolder: 5 NPT
+		lineageTag: 61c3b4e1-94dc-4144-a828-7a008ec8c24b
+
+	measure 'NPT Events' = COUNTROWS(fact_npt_event)
+		formatString: #,0
+		displayFolder: 5 NPT
+		lineageTag: b1bf1029-7713-4356-b83e-a2567bfbe890
+
+	measure 'NPT %' = DIVIDE(SUM(fact_phase_performance[npt_hours]), [Actual Hours])
+		formatString: 0.0%
+		displayFolder: 5 NPT
+		lineageTag: b50cec52-09ca-4f01-9dad-861a82824609
+
+	measure 'Delay Days' = SUM(fact_well_delivery[delay_days])
+		formatString: #,0
+		displayFolder: 6 Delivery
+		lineageTag: 7244b633-4e4d-4281-8cd7-f5b307cc55ac
+
+	/// Estimate for producers; assumptions per M3 log.
+	measure 'Cost of Delay (est.)' = SUM(fact_well_delivery[cost_of_delay_usd])
+		formatString: $#,0
+		displayFolder: 6 Delivery
+		lineageTag: 7c846e86-9523-42c9-8c56-4b71c55312b4
+
+	measure 'Avg Delivery Days' = AVERAGE(fact_well_delivery[actual_delivery_days])
+		formatString: #,0.0
+		displayFolder: 6 Delivery
+		lineageTag: cc9f6599-10ea-49f9-bf7e-e7a3b124869c
+
+	measure 'Wells Delivered' = DISTINCTCOUNT(fact_well_delivery[well_id])
+		formatString: #,0
+		displayFolder: 6 Delivery
+		lineageTag: 07cb920f-2316-4863-9a19-ac6902962783
+
+	measure 'Production BOE' = SUM(fact_well_rate_daily[boe])
+		formatString: #,0
+		displayFolder: 7 Production
+		lineageTag: 8ced8ccc-9a89-4dff-ae29-0536720097e7
+
+	/// Estimate; oil at Brent less differential, gas at constant price.
+	measure 'Revenue (est.)' = SUM(fact_well_rate_daily[estimated_revenue_usd])
+		formatString: $#,0
+		displayFolder: 7 Production
+		lineageTag: c8741d5f-3ace-4384-9ec3-e72bdb9b07d4
+
+	measure 'Avg Injectivity Index' = AVERAGE(fact_injectivity_test[injectivity_index])
+		formatString: #,0.00
+		displayFolder: 7 Production
+		lineageTag: 4328782d-318b-4d3d-ae75-5586b0c3a4ad
+
+	measure 'Avg Engine Health Index' = AVERAGE(fact_rig_engine_health[health_index])
+		formatString: 0.000
+		displayFolder: 8 Reliability & HSE
+		lineageTag: ed3683fb-2ab3-4740-8dc8-32ba0773724c
+
+	measure 'Overdue Inspections' = COUNTROWS(FILTER(fact_integrity_inspection, fact_integrity_inspection[overdue_flag] = TRUE()))
+		formatString: #,0
+		displayFolder: 8 Reliability & HSE
+		lineageTag: 8e56bec0-0a5a-492f-8024-941cb6722672
+
+	measure 'HSE Incidents' = COUNTROWS(fact_hse_incident)
+		formatString: #,0
+		displayFolder: 8 Reliability & HSE
+		lineageTag: 62126ffe-3968-4f87-ba2f-03be3e3e6d14
+
+	measure 'Recordable Incidents' = COUNTROWS(FILTER(fact_hse_incident, fact_hse_incident[recordable_flag] = TRUE()))
+		formatString: #,0
+		displayFolder: 8 Reliability & HSE
+		lineageTag: 6f479e60-41a6-4fae-943e-202965d979a1
+
+	measure 'Avg Brent' = AVERAGE(fact_commodity_price_daily[brent_usd_per_bbl])
+		formatString: $#,0.00
+		displayFolder: 9 Market
+		lineageTag: c63aebc2-3d46-4528-a05c-e3b433e3a8a4
+
+	/// AFE excluding the CONTINGENCY category. Contingency is budgeted but actual contingency is booked as 0 (consumed into other lines), so the like-for-like baseline excludes it.
+	measure 'AFE ex Contingency' = CALCULATE(SUM(fact_phase_cost_line[afe_amount_usd]), fact_phase_cost_line[cost_category] <> "CONTINGENCY")
+		formatString: $#,0
+		displayFolder: 2 Cost
+		lineageTag: 136b64ff-bdd0-4246-a70b-e7486a96e7dd
+
+	measure 'Actual ex Contingency' = CALCULATE(SUM(fact_phase_cost_line[actual_usd]), fact_phase_cost_line[cost_category] <> "CONTINGENCY")
+		formatString: $#,0
+		displayFolder: 2 Cost
+		lineageTag: 55776d25-340d-45f7-9266-e28c855b4a65
+
+	/// Like-for-like cost variance. Use this on executive visuals; [Cost Variance] includes the unspent-contingency release.
+	measure 'Cost Variance ex Contingency' = [Actual ex Contingency] - [AFE ex Contingency]
+		formatString: $#,0;-$#,0
+		displayFolder: 2 Cost
+		lineageTag: 7f0a8089-3aab-476d-bf93-b4215b0d265c
+
+	measure 'Cost Variance ex Contingency %' = DIVIDE([Cost Variance ex Contingency], [AFE ex Contingency])
+		formatString: 0.0%
+		displayFolder: 2 Cost
+		lineageTag: dfc29763-01f2-4aff-895e-1e89c09623d6
+
+	measure 'Contingency Budgeted' = CALCULATE(SUM(fact_phase_cost_line[afe_amount_usd]), fact_phase_cost_line[cost_category] = "CONTINGENCY")
+		formatString: $#,0
+		displayFolder: 2 Cost
+		lineageTag: 87c5f28e-e0c1-42cd-9438-010f79108f33
+
+	column Placeholder
+		isHidden
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", 1)
+

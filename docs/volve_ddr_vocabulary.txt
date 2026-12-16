@@ -1,0 +1,45 @@
+activity rows: 23447
+
+== phase (2 distinct) ==
+  20696  fixed
+   2751  wire line
+
+== proprietaryCode (64 distinct) ==
+   3204  drilling -- casing
+   2332  plug abandon -- other
+   1822  drilling -- drill
+   1430  drilling -- trip
+   1252  drilling -- bop/wellhead equipment
+   1202  interruption -- other
+    930  completion -- bop/wellhead equipment
+    868  workover -- wire line
+    806  interruption -- repair
+    647  completion -- circulating conditioning
+    572  drilling -- other
+    558  plug abandon -- cement plug
+    469  completion -- perforate
+    445  interruption -- waiting on weather
+    429  workover -- rig up/down
+    421  plug abandon -- cut
+    407  plug abandon -- trip
+    406  completion -- completion string
+    357  drilling -- circulating conditioning
+    347  workover -- perforate
+    326  workover -- other
+    310  interruption -- maintain
+    298  completion -- other
+    248  plug abandon -- equipment recovery
+    246  interruption -- fish
+
+== state (2 distinct) ==
+  22967  ok
+    480  fail
+
+== stateDetailActivity (7 distinct) ==
+  20802  success
+   1975  equipment failure
+    456  operation failed
+    109  stuck equipment
+     92  circulation loss
+     12  mud loss
+      1  injury

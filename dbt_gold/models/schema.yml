@@ -1,0 +1,148 @@
+version: 2
+models:
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [not_null, unique]
+      - name: date_key
+        data_tests: [not_null, unique]
+  - name: dim_field
+    columns:
+      - name: field_key
+        data_tests: [not_null, unique]
+  - name: dim_campaign
+    columns:
+      - name: campaign_key
+        data_tests: [not_null, unique]
+  - name: dim_well
+    columns:
+      - name: well_version_id
+        data_tests: [not_null, unique]
+  - name: dim_drillship
+    columns:
+      - name: drillship_rate_key
+        data_tests: [not_null, unique]
+  - name: dim_phase
+    columns:
+      - name: phase_key
+        data_tests: [not_null, unique]
+  - name: dim_well_type
+    columns:
+      - name: well_type_key
+        data_tests: [not_null, unique]
+  - name: dim_completion_design
+    columns:
+      - name: completion_design_key
+        data_tests: [not_null, unique]
+  - name: dim_cost_category
+    columns:
+      - name: cost_category_key
+        data_tests: [not_null, unique]
+  - name: dim_npt_cause
+    columns:
+      - name: npt_cause_key
+        data_tests: [not_null, unique]
+  - name: dim_event_type
+    columns:
+      - name: event_type_key
+        data_tests: [not_null, unique]
+  - name: dim_equipment
+    columns:
+      - name: equipment_version_key
+        data_tests: [not_null, unique]
+  - name: dim_fault_code
+    columns:
+      - name: fault_code_key
+        data_tests: [not_null, unique]
+  - name: dim_hse_category
+    columns:
+      - name: hse_category_key
+        data_tests: [not_null, unique]
+
+  - name: fact_phase_performance
+    data_tests: [cost_variance_identity]
+    columns:
+      - name: well_id
+        data_tests: [not_null, {relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+      - name: phase_code
+        data_tests: [not_null, {relationships: {to: ref('dim_phase'), field: phase_code}}]
+  - name: fact_phase_cost_line
+    data_tests: [cost_variance_identity]
+    columns:
+      - name: phase_cost_key
+        data_tests: [not_null, unique]
+      - name: well_id
+        data_tests: [not_null, {relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+      - name: phase_code
+        data_tests: [not_null, {relationships: {to: ref('dim_phase'), field: phase_code}}]
+      - name: cost_category
+        data_tests: [not_null, {relationships: {to: ref('dim_cost_category'), field: cost_category}}]
+  - name: fact_wce_snapshot
+    data_tests: [wce_final_matches_actual]
+    columns:
+      - name: wce_snapshot_key
+        data_tests: [not_null, unique]
+      - name: well_id
+        data_tests: [not_null, {relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+      - name: phase_code
+        data_tests: [not_null, {relationships: {to: ref('dim_phase'), field: phase_code}}]
+      - name: cost_category
+        data_tests: [not_null, {relationships: {to: ref('dim_cost_category'), field: cost_category}}]
+  - name: fact_well_delivery
+    columns:
+      - name: well_id
+        data_tests: [not_null, unique, {relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+  - name: fact_daily_operations
+    columns:
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+      - name: phase_code
+        data_tests: [{relationships: {to: ref('dim_phase'), field: phase_code}}]
+  - name: fact_npt_event
+    columns:
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+      - name: phase_code
+        data_tests: [{relationships: {to: ref('dim_phase'), field: phase_code}}]
+      - name: cause_category
+        data_tests: [{relationships: {to: ref('dim_npt_cause'), field: cause_category}}]
+  - name: fact_injectivity_test
+    columns:
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+  - name: fact_well_rate_daily
+    columns:
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+  - name: fact_well_event
+    columns:
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+  - name: fact_integrity_inspection
+    columns:
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+  - name: fact_rig_engine_health
+    columns:
+      - name: equipment_id
+        data_tests: [{relationships: {to: ref('dim_equipment'), field: equipment_id}}]
+  - name: fact_work_order
+    columns:
+      - name: fault_code_id
+        data_tests: [{relationships: {to: ref('dim_fault_code'), field: fault_code_id, config: {severity: warn}}}]
+  - name: fact_hse_incident
+    columns:
+      - name: field_id
+        data_tests: [{relationships: {to: ref('dim_field'), field: field_id}}]
+      - name: well_id
+        data_tests: [{relationships: {to: ref('dim_well'), field: well_id, config: {severity: warn}}}]
+      - name: hse_category
+        data_tests: [{relationships: {to: ref('dim_hse_category'), field: hse_category}}]
+  - name: fact_field_opex
+    columns:
+      - name: field_id
+        data_tests: [{relationships: {to: ref('dim_field'), field: field_id}}]
+  - name: fact_commodity_price_daily
+    columns:
+      - name: price_date
+        data_tests: [{relationships: {to: ref('dim_date'), field: date_day}}]

@@ -1,0 +1,61 @@
+/// Grain: incident. Related to field, rig, phase and date (well_id is nullable so it is not imported).
+table fact_hse_incident
+	lineageTag: 4ad6c56a-aba5-43b8-9694-5da75f846c88
+
+	column incident_id
+		dataType: string
+		isHidden
+		lineageTag: f6c4edc6-fe50-4dae-9fa9-4efbf93d796a
+		sourceColumn: incident_id
+
+	column field_id
+		dataType: string
+		isHidden
+		lineageTag: 5bff83c5-0ce1-473f-8fb2-dd4ed44f5e7a
+		sourceColumn: field_id
+
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: 960f2e81-0e82-4682-8151-7c588120242e
+		sourceColumn: drillship_id
+
+	column phase_code
+		dataType: string
+		isHidden
+		lineageTag: 820534a2-7a2f-47e9-93e5-e5a062b20fe8
+		sourceColumn: phase_code
+
+	column incident_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: c4b7f460-7521-4fcd-ad10-e2c6d9bf99dc
+		sourceColumn: incident_date
+
+	column hse_category
+		dataType: string
+		isHidden
+		lineageTag: f943c4af-cd56-4bab-9338-451de984bea8
+		sourceColumn: hse_category
+
+	column severity
+		dataType: int64
+		lineageTag: 7a137123-0b63-4716-820a-f9f7e0643909
+		summarizeBy: none
+		sourceColumn: severity
+
+	column hours_lost
+		dataType: decimal
+		lineageTag: 5302f9ab-fdd0-419c-944f-83e92d393fb8
+		summarizeBy: none
+		sourceColumn: hours_lost
+
+	column recordable_flag
+		dataType: boolean
+		lineageTag: d59bd04a-dc63-4bfb-b15c-b3fb2b9508af
+		sourceColumn: recordable_flag
+
+	partition fact_hse_incident = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_hse_incident"]}[Data], R = Table.SelectColumns(T,{"incident_id","field_id","drillship_id","phase_code","incident_date","hse_category","severity","hours_lost","recordable_flag"}) in R
+

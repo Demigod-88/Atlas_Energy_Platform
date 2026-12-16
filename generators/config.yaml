@@ -1,0 +1,157 @@
+# Atlas synthetic universe config. Indicative fictional parameters; tune during M1.
+# Everything under `hidden:` must NEVER be written to any dataset column (see I-14).
+
+seed: 20260101
+n_wells: 150            # generator may scale up, never below 150
+history_window: {start: 2015-01-01, end: 2025-12-31}
+rig_swap_rate: 0.05     # share of wells executed by a non-primary rig
+
+fields:
+  JUBILEE_ALPHA: {wells: 56, campaigns: 5, mix: {OP: 30, GP: 2, WI: 22, GI: 2}}
+  MANTA_DEEP:    {wells: 44, campaigns: 4, mix: {OP: 22, GP: 8, WI: 8,  GI: 6}}
+  ORION_WEST:    {wells: 50, campaigns: 5, mix: {OP: 14, GP: 20, WI: 6, GI: 10}}
+
+completion_design_mix:
+  producers: {P3Z: 0.30, P2Z: 0.40, P1Z: 0.30}
+  injectors: {I3Z: 0.30, I2Z: 0.30, I1Z: 0.40}
+
+zone_effects:             # z = zone count; relative to 1-zone baseline
+  CMP-05: {hours_per_extra_zone: 0.60, services_per_extra_zone: 0.60}
+  CMP-06: {hours_per_extra_zone: 0.40, services_per_extra_zone: 0.40}
+  CMP-07: {hours_per_extra_zone: 0.35, materials_per_extra_zone: 0.60}
+  CMP-09: {hours_multiplier: z, services_multiplier: z}   # injectors only
+
+multipliers:              # applied to P50 hours and non-time cost
+  field_hours: {JUBILEE_ALPHA: 1.00, MANTA_DEEP: 1.25, ORION_WEST: 1.10}
+  field_cost:  {JUBILEE_ALPHA: 1.00, MANTA_DEEP: 1.20, ORION_WEST: 1.05}
+  type_hours:  {OP: 1.00, GP: 1.10, WI: 0.90, GI: 0.95}
+  type_cost:   {OP: 1.00, GP: 1.05, WI: 0.92, GI: 0.95}
+
+plan:
+  p10_ratio: 0.80
+  p90_ratio_drilling: 1.40
+  p90_ratio_completion: 1.45
+  assumed_learning_factor: 0.98     # plan only assumes a mild learning effect
+
+drillships:               # public columns: id, name, base dayrate. Efficiency/NPT are hidden.
+  DS-01: {name: Cobalt Voyager,  base_dayrate_kusd: 480}
+  DS-02: {name: Tidewalker,      base_dayrate_kusd: 420}
+  DS-03: {name: Aurora Pioneer,  base_dayrate_kusd: 360}
+  DS-04: {name: Seastrider,      base_dayrate_kusd: 440}
+  DS-05: {name: Northern Quest,  base_dayrate_kusd: 510}
+
+engines_per_drillship: 4          # 20 engines -> 20 C-MAPSS train_FD001 units
+
+dayrate_year_multiplier:
+  2015: 1.00
+  2016: 0.80
+  2017: 0.76
+  2018: 0.78
+  2019: 0.82
+  2020: 0.75
+  2021: 0.90
+  2022: 1.15
+  2023: 1.22
+  2024: 1.30
+  2025: 1.28
+
+spread_rate_kusd_day: {JUBILEE_ALPHA: 180, MANTA_DEEP: 240, ORION_WEST: 210}
+
+cost:
+  contingency_pct: 0.10
+  max_posting_lag_days: 90
+  afe_supplement_trigger: 0.10    # WCE > AFE by more than 10%
+  wce_snapshot_pcts: [0.20, 0.40, 0.60, 0.80]
+
+post_delivery:
+  tie_in_lag_days: {producer: [20, 90], injector: [30, 120]}
+
+hidden:                           # the analysis must discover these
+  drillship_efficiency: {DS-01: 0.93, DS-02: 1.00, DS-03: 1.10, DS-04: 0.97, DS-05: 0.95}
+  drillship_npt_propensity: {DS-01: 0.9, DS-02: 1.0, DS-03: 1.4, DS-04: 1.0, DS-05: 0.8}
+  field_npt_propensity: {JUBILEE_ALPHA: 1.0, MANTA_DEEP: 1.0, ORION_WEST: 1.4}
+  learning: {slope_per_well: 0.03, floor: 0.82}
+  noise_sigma: {drilling: 0.18, completion: 0.22}
+  npt: {events_per_100h: 1.2, mean_duration_h: 8}
+
+scheduling:
+  min_gap_days: 90                # idle/mobilisation gap between campaigns on the same rig
+
+campaign_plan:                    # listed per rig in start order; earliest_start = when the rig could begin
+  - {rig: DS-01, field: JUBILEE_ALPHA, earliest_start: 2015-03-01}
+  - {rig: DS-01, field: MANTA_DEEP,    earliest_start: 2017-02-01}
+  - {rig: DS-01, field: ORION_WEST,    earliest_start: 2019-03-01}
+  - {rig: DS-02, field: ORION_WEST,    earliest_start: 2015-09-01}
+  - {rig: DS-02, field: JUBILEE_ALPHA, earliest_start: 2017-09-01}
+  - {rig: DS-02, field: MANTA_DEEP,    earliest_start: 2019-08-01}
+  - {rig: DS-03, field: JUBILEE_ALPHA, earliest_start: 2016-02-01}
+  - {rig: DS-03, field: ORION_WEST,    earliest_start: 2018-02-01}
+  - {rig: DS-03, field: MANTA_DEEP,    earliest_start: 2020-03-01}
+  - {rig: DS-04, field: MANTA_DEEP,    earliest_start: 2017-06-01}
+  - {rig: DS-04, field: JUBILEE_ALPHA, earliest_start: 2019-10-01}
+  - {rig: DS-04, field: ORION_WEST,    earliest_start: 2021-09-01}
+  - {rig: DS-05, field: JUBILEE_ALPHA, earliest_start: 2021-03-01}
+  - {rig: DS-05, field: ORION_WEST,    earliest_start: 2023-03-01}
+
+
+well_attributes:                  # fictional, non-causal; nothing in the cost or time model reads these
+  target_depth_m:                 # [mean, sd], clipped to +/- 2 sd, rounded to 10 m
+    JUBILEE_ALPHA: [3800, 300]
+    MANTA_DEEP:    [5200, 400]
+    ORION_WEST:    [3200, 300]
+  field_rate_mult: {JUBILEE_ALPHA: 1.00, MANTA_DEEP: 1.15, ORION_WEST: 0.85}
+  planned_initial_rate:           # lognormal around the mean, sigma as given
+    OP: {mean: 2000,    sigma: 0.25}   # Sm3/d oil
+    GP: {mean: 1500000, sigma: 0.25}   # Sm3/d gas
+    WI: {mean: 5000,    sigma: 0.20}   # Sm3/d water injected
+    GI: {mean: 1200000, sigma: 0.20}   # Sm3/d gas injected  
+
+
+field_reference:                  # fictional descriptive attributes for D01
+  JUBILEE_ALPHA: {field_type: "Mature oil field under waterflood", water_depth_m: 1050, first_oil_date: 2010-12-01, realisation_diff_usd_bbl: 2.0}
+  MANTA_DEEP:    {field_type: "Deepwater, high pressure, gas cap", water_depth_m: 1850, first_oil_date: 2013-06-01, realisation_diff_usd_bbl: 3.5}
+  ORION_WEST:    {field_type: "Older gas-heavy field",             water_depth_m: 650,  first_oil_date: 1998-05-01, realisation_diff_usd_bbl: 5.0}
+
+drillship_reference:              # fictional descriptive attributes for D03 (efficiency stays in `hidden`)
+  DS-01: {build_year: 2012, water_depth_rating_m: 3000, contractor: Meridian Offshore Drilling}
+  DS-02: {build_year: 2010, water_depth_rating_m: 3000, contractor: Meridian Offshore Drilling}
+  DS-03: {build_year: 2005, water_depth_rating_m: 2400, contractor: Harbourline Drilling}
+  DS-04: {build_year: 2011, water_depth_rating_m: 3000, contractor: Tidal Ridge Drilling}
+  DS-05: {build_year: 2019, water_depth_rating_m: 3000, contractor: Meridian Offshore Drilling}
+well_attributes:                  # fictional, non-causal; nothing in the cost or time model reads these
+  target_depth_m:                 # [mean, sd], clipped to +/- 2 sd, rounded to 10 m
+    JUBILEE_ALPHA: [3800, 300]
+    MANTA_DEEP:    [5200, 400]
+    ORION_WEST:    [3200, 300]
+  field_rate_mult: {JUBILEE_ALPHA: 1.00, MANTA_DEEP: 1.15, ORION_WEST: 0.85}
+  planned_initial_rate:           # lognormal around the mean, sigma as given
+    OP: {mean: 2000,    sigma: 0.25}   # Sm3/d oil
+    GP: {mean: 1500000, sigma: 0.25}   # Sm3/d gas
+    WI: {mean: 5000,    sigma: 0.20}   # Sm3/d water injected
+    GI: {mean: 1200000, sigma: 0.20}   # Sm3/d gas injected
+
+afe:
+  approval_lead_days: 180         # AFE approved this long before the campaign's planned start
+  planned_tie_in_lag_days: {producer: 55, injector: 75}   # plan assumes the midpoint of the real lag range
+
+engines:
+  cmapss_subset: FD001
+  cmapss_file: train_FD001.txt
+  overhaul_days: 14               # engine out of service between a failure and its next run
+  equipment_type: Drillship main engine
+
+execution:
+  npt:
+    duration_sigma: 0.8                      # lognormal sigma; the mean comes from hidden.npt.mean_duration_h
+    cause_weights:
+      equipment failure: 0.25
+      weather: 0.20
+      waiting on equipment: 0.15
+      stuck pipe or well control: 0.12
+      service company: 0.18
+      other: 0.10
+    engine_wear_k: 3.0                       # equipment-failure rate x (1 + k x wear^2)
+    engine_failure_repair_mean_h: 36
+  swap:
+    buffer_days: 15                          # idle margin around a swap well on the substitute rig
+    reserve_overrun_days: 200                # room kept after a rig's planned campaign end when checking swaps

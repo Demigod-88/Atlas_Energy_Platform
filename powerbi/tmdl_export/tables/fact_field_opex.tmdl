@@ -1,0 +1,32 @@
+/// Grain: field x month x cost category.
+table fact_field_opex
+	lineageTag: b311cb3b-dcc0-49dd-8985-39d6a154f80c
+
+	column field_id
+		dataType: string
+		isHidden
+		lineageTag: 7c12690e-83cf-4e79-bcd9-dd8c357e5c32
+		sourceColumn: field_id
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d4e110bf-15cd-4bd6-95f0-e9ba9ef386a4
+		sourceColumn: month
+
+	column cost_category
+		dataType: string
+		isHidden
+		lineageTag: 51e28cb7-7325-4388-80ff-1ca88df7a8ef
+		sourceColumn: cost_category
+
+	column opex_usd
+		dataType: decimal
+		lineageTag: c20fa7e9-1bd5-44f3-879e-28dde4afe66e
+		summarizeBy: none
+		sourceColumn: opex_usd
+
+	partition fact_field_opex = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_field_opex"]}[Data], R = Table.SelectColumns(T,{"field_id","month","cost_category","opex_usd"}) in R
+

@@ -1,0 +1,11 @@
+atlas_silver:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('ATLAS_DUCKDB') }}"
+      schema: main
+      threads: "{{ env_var('DBT_THREADS', '4') | int }}"
+      external_root: "{{ env_var('ATLAS_LAKE_ROOT') }}/silver"
+      extensions:
+        - postgres

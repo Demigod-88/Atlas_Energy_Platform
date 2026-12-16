@@ -1,0 +1,43 @@
+version: 2
+sources:
+  - name: atlas_stg
+    description: Silver outputs and M2 conformance tables published to the Postgres stg schema.
+    schema: stg
+    tables:
+      - name: dim_drillship_rate_scd2
+      - name: dim_equipment_scd2
+      - name: dim_well_scd2
+      - name: phase_actual_reconciliation
+      - name: quarantine_daily_report
+      - name: rig_engine_health_index
+      - name: stg_actual_spend
+      - name: stg_afe_header_revisions
+      - name: stg_afe_phase_cost
+      - name: stg_brent_price_daily
+      - name: stg_campaign_master
+      - name: stg_cmms_reference
+      - name: stg_completion_design_catalog
+      - name: stg_cost_variance_decomposition
+      - name: stg_daily_operations_report
+      - name: stg_drillship_reference
+      - name: stg_equipment
+      - name: stg_field_master
+      - name: stg_field_opex
+      - name: stg_hse_exposure
+      - name: stg_hse_incidents
+      - name: stg_injectivity_test_results
+      - name: stg_integrity_inspections
+      - name: stg_npt_events
+      - name: stg_phase_catalog
+      - name: stg_phase_execution
+      - name: stg_rig_rate_history
+      - name: stg_smart_completion_equipment
+      - name: stg_wce_snapshots
+      - name: stg_well_master
+      - name: stg_well_phase_plan
+      - name: stg_well_rate_daily
+      - name: stg_well_rig_assignment
+      - name: stg_work_orders
+      - name: stg_xwalk_equipment_source
+      - name: well_sensor_event_windows
+      - name: xwalk_well_source_conformed

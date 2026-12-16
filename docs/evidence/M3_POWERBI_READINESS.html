@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Atlas Energy M3 Power BI Readiness</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #172b4d; margin: 32px; }
+    h1 { color: #0b4f6c; }
+    h2 { border-bottom: 2px solid #dbe5ed; padding-bottom: 6px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+    th, td { border: 1px solid #b8c6d1; padding: 8px; text-align: left; }
+    th { background: #eaf2f8; }
+    img { width: 100%; border: 1px solid #9fb3c8; margin: 8px 0 20px; }
+    .note { background: #fff4d6; border-left: 5px solid #f0b429; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Atlas Energy M3 Power BI Readiness</h1>
+  <p><strong>Validated:</strong> 2026-12-15<br>
+     <strong>Model:</strong> powerbi/Atlas Energy.pbix<br>
+     <strong>Connection:</strong> local Power BI Desktop through the Power BI Authoring MCP</p>
+
+  <h2>Semantic model</h2>
+  <p>31 tables, 40 DAX measures, 57 relationships (51 active, 6 inactive role-playing dates), marked date table, Import storage, and dimensions filtering facts in one direction.</p>
+  <img src="m3-powerbi-model-view.png" alt="Power BI model view">
+
+  <h2>Live MCP validation</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Wells delivered</td><td>150</td></tr>
+    <tr><td>Phase rows</td><td>3,504</td></tr>
+    <tr><td>Sensor event rows</td><td>1,892,923</td></tr>
+    <tr><td>Daily production rows</td><td>242,360</td></tr>
+    <tr><td>Brent rows</td><td>9,942</td></tr>
+    <tr><td>Cost variance reconciliation</td><td>0</td></tr>
+    <tr><td>WCE cost</td><td>$10,979,059,560.58</td></tr>
+    <tr><td>Actual cost</td><td>$10,979,059,560.58</td></tr>
+    <tr><td>AFE cost</td><td>$11,915,503,583.97</td></tr>
+    <tr><td>NPT hours</td><td>25,748.76</td></tr>
+  </table>
+
+  <h2>Planted M3 signals</h2>
+  <table>
+    <tr><th>Signal</th><th>Result</th></tr>
+    <tr><td>Weakest normalized rig</td><td>DS-03, 1.2280 ratio</td></tr>
+    <tr><td>Highest NPT field</td><td>Orion West, 10,765.13 hours</td></tr>
+    <tr><td>Highest average phase hours</td><td>Manta Deep, 54.1424 hours</td></tr>
+    <tr><td>Learning curve</td><td>1.2120 at sequence 1 to 0.8700 at sequence 12</td></tr>
+  </table>
+
+  <h2>CI and build verification</h2>
+  <p>Ruff passed; SQLFluff passed; 83 generator tests passed; dbt fixture build passed 2/2; full Gold build passed 138/138 with zero warnings and errors.</p>
+
+  <p class="note"><strong>Refresh note:</strong> the saved PBIX contains the validated Import cache. A full UI refresh stalled and was cancelled; the model was saved and revalidated through live MCP DAX. The database reports Unprocessed because the interrupted refresh did not complete, but the semantic model is queryable and matches the Gold build.</p>
+</body>
+</html>

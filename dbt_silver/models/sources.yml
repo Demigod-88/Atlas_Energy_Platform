@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: field_master
+      - name: drillship_master
+      - name: rig_rate_history
+      - name: phase_catalog
+      - name: completion_design_catalog
+      - name: campaign_master
+      - name: well_master
+      - name: well_phase_plan
+      - name: afe_phase_cost
+      - name: afe_header_revisions
+      - name: equipment
+      - name: xwalk_equipment_source
+      - name: xwalk_well_source
+      - name: well_rig_assignment
+      - name: phase_execution
+      - name: npt_events
+      - name: daily_operations_report
+      - name: actual_spend
+      - name: wce_snapshots
+      - name: cost_variance_decomposition
+      - name: smart_completion_equipment
+      - name: injectivity_test_results
+      - name: well_integrity_inspections
+      - name: work_orders
+      - name: technicians
+      - name: fault_codes
+      - name: hse_incidents
+      - name: hse_exposure_hours
+      - name: field_opex_monthly
+      - name: well_rate_daily
+      - name: well_sensor_readings
+      - name: rig_engine_sensor_cycles
+      - name: brent_price_daily
+      - name: well_source_instances

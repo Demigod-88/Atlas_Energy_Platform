@@ -1,0 +1,15 @@
+name: atlas_silver
+version: '1.0.0'
+config-version: 2
+profile: atlas_silver
+model-paths: [models]
+test-paths: [tests]
+clean-targets: [target, dbt_packages]
+
+models:
+  atlas_silver:
+    +materialized: external
+    staging:
+      +schema: staging
+    intermediate:
+      +schema: intermediate
