@@ -2,7 +2,7 @@
 
 # 🛢️ Atlas Energy Platform
 
-*An offshore well delivery analytics platform — plan to first oil, with numbers you can trust.*
+*An end-to-end data engineering project — batch + streaming + CDC → tested warehouse → BI — built on an offshore well-delivery business problem.*
 
 ![Status](https://img.shields.io/badge/status-M0%E2%80%93M4%20complete-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.13-blue)
@@ -21,6 +21,21 @@ An offshore **well delivery platform** for a fictional operator: **150 wells** a
 > ⚠️ **All company names, wells, rigs, rates and costs are fictional or synthetic.** Real public datasets (Equinor Volve, Petrobras 3W, NASA C-MAPSS, Brent spot prices) are used and attributed under their licences; no proprietary or employer data appears anywhere in this project.
 
 ---
+
+## 🎯 What this demonstrates
+
+Not a dashboard project — a **data platform**. The engineering claims it makes, and where to verify each:
+
+| Engineering skill | Where it's shown |
+|---|---|
+| 🧪 **Tested, invariant-enforced data** | 14 generator invariants as pytest, dbt tests on every key/relationship, exact cost-variance decomposition reconciled to the cent (`dbt_gold/tests`, `generators/tests`) |
+| 🔁 **Idempotent, replayable pipelines** | Bronze keyed on source content hash; Silver rebuild-from-Bronze reproduces byte-identically (`scripts/verify_silver_rebuild.py`) |
+| 🗺️ **Data modelling** | Medallion Bronze→Silver→Gold; SCD2 for wells/rigs/equipment; 15 facts + 14 dimensions star schema with conformed crosswalks |
+| 🌊 **Batch + streaming + CDC in one platform** | Kafka/Debezium CDC, sensor replay with gaps & out-of-order, Spark Structured Streaming alerts, DLQ handling |
+| 🔭 **Data quality & trust** | `obs` schema: freshness monitoring, DQ results, quarantine with reason codes, reconciliation checks scheduled in Airflow |
+| ⚡ **Query optimisation** | Multi-million-row fact, `EXPLAIN ANALYZE` before/after with BRIN index + partitioning (`docs/evidence/M3_QUERY_OPTIMIZATION.md`) |
+| 🔄 **CI/CD** | GitHub Actions: ruff + sqlfluff lint, pytest, DAG integrity, dbt build on sample fixtures |
+| 📊 **Analytics serving** | Power BI Import model over Postgres Gold; row-level security by field |
 
 ## ✨ What it does
 
@@ -93,7 +108,7 @@ flowchart LR
 
 ## 📦 Datasets
 
-The real source datasets are large (~2.5 GB) and are **not** stored in the repo. They are attached as assets on the [**`datasets-v1` release**](https://github.com/Demigod-88/Atlas_Energy_Platform/releases/tag/datasets-v1).
+> 📥 **The raw datasets live on the [`datasets-v1` release](https://github.com/Demigod-88/Atlas_Energy_Platform/releases/tag/datasets-v1)** — they're too large (~2.5 GB, files over GitHub's 100 MB limit) for the repo itself. Look for the *Releases* section on the right-hand sidebar of this repo page (or via the tags dropdown), or go straight to the link above.
 
 | Asset | Extract into | Contents |
 | --- | --- | --- |
@@ -147,6 +162,6 @@ copy .env.example .env   # then edit credentials
 
 <div align="center">
 
-*Built to answer one question: **which rig is genuinely best, once you control for well type and field — and exactly how do you know?***
+*Built to prove one thing end to end: **raw feeds in, tested warehouse out, and every number reconciles — exactly how do you know?***
 
 </div>
