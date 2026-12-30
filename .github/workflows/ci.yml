@@ -50,7 +50,7 @@ jobs:
       - name: Prepare minimal Gold source fixture
         run: |
           psql -v ON_ERROR_STOP=1 -c "create schema stg; create table stg.stg_brent_price_daily(price_date date, brent_usd_per_bbl numeric, source_file text); insert into stg.stg_brent_price_daily values ('2026-01-01',70,'fixture');"
-      - run: dbt build --project-dir dbt_gold --profiles-dir dbt_gold --target local --select fact_commodity_price_daily
+      - run: dbt build --project-dir dbt_gold --profiles-dir dbt_gold --target local --select +fact_commodity_price_daily
         env:
           PG_HOST: localhost
           PG_PORT: 5432
