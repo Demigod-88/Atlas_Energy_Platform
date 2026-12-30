@@ -1,6 +1,8 @@
 from generators.rates import build_rates
+from generators.tests._raw_data import requires_raw_data
 
 
+@requires_raw_data
 def test_volve_rates_stay_near_planned_initial_rate():
     well = {"well_id": "W0001", "well_type": "OP", "planned_initial_rate": 3000.0,
             "planned_first_rate_date": __import__("datetime").date(2015, 1, 1)}

@@ -3,11 +3,15 @@ from collections import defaultdict
 import pytest
 
 from generators.build_universe import build_universe
+from generators.tests._raw_data import requires_raw_data
 
 
 @pytest.fixture(scope="module")
 def universe():
     return build_universe()
+
+
+pytestmark = requires_raw_data
 
 
 def test_i07_cost_variance_identity_exact_to_cent(universe):
