@@ -46,7 +46,8 @@ def build_rates(cfg=None, plan_tables=None, execution_tables=None, raw_dir=RAW_D
         primary = "BORE_OIL_VOL" if role == "producer" else "BORE_WI_VOL"
         positive = pd.to_numeric(series[primary], errors="coerce").dropna()
         positive = positive[positive > 0]
-        source_base = float(positive.iloc[0]) if len(positive) else 1.0
+        # 95th percentile, not the first day: start-up volumes are tiny and inflate the scale
+        source_base = float(positive.quantile(0.95)) if len(positive) else 1.0
         scale = float(well["planned_initial_rate"]) / source_base
         crosswalk.append({"well_id": well["well_id"], "source_dataset": "Volve production",
                           "source_well_code": str(series["WELL_BORE_CODE"].iloc[0]),

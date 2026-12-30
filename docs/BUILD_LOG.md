@@ -20,15 +20,72 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 
 ## Current state
 
-- **Milestones:** M0, M1A, M1B, M2, M3, and M4 are complete. M5 is now active.
+- **Milestones:** M0, M1A, M1B, M2, M3, M4 and M5 are complete; M6 remains open.
 - **Platform:** shared platform and Atlas Postgres database are in use; `wellops`, `cmms`, `stg`, `gold`, and `obs` schemas exist. The active lake is the shared filesystem path `data/lake/atlas`.
 - **Data layers:** 30 generated synthetic tables; 17 WellOps/CMMS OLTP tables loaded (211,502 rows); Bronze contains 1,152 Parquet files and 33,395,880 rows; Silver publishes 37 tables and 2,508,781 rows to Postgres `stg`.
 - **M2 evidence:** 37 dbt Silver models, 20 dbt data tests, a successful repeat-build comparison on row counts and row-value hashes, six persisted Silver DQ checks, and a successful `atlas_publish_stg` run.
 - **Known qualifications:** the 3W-to-Atlas and Volve source-series mappings are deterministic synthetic crosswalk policies; D15 uses a generic BOM because private equipment schematics/list are not present in this checkout. The local filesystem lake is the documented implementation in place of the originally planned MinIO target.
 - **M3 evidence:** 14 dimensions, 15 facts, full dbt build and tests, I-14 analysis, CI checks, query optimization benchmark, saved Power BI semantic model, live MCP validation, and screenshots are recorded in Sessions 7–10.
 - **M4 evidence:** Eight Kafka topics are reproducible, Debezium CDC is healthy for four OLTP tables, C01 replay produced 8 P90 and 113 NPT alerts, the labeled 3W hydrate event produced a 0.35-minute detection lead-time update, engine replay produced a 16-cycle RUL warning, malformed input reached `atlas.dlq`, and replay cleanup restored OLTP state.
+- **M5 evidence:** `atlas_observability` is active on a five-minute schedule. Four freshness records (three fields plus Debezium connector health) are persisted. Five reconciliation checks pass. All seven alert runbooks are present. INCIDENT_001 was detected and resolved; evidence is under `docs/evidence/m5/`.
 
 ## Entries
+
+### Session 15 — 2026-12-29 — M1–M5 evidence strengthening
+
+**Built:** Added three enlarged, explicitly derived detail crops from the original M3 Power BI model screenshot. Captured a fresh Kafka Connect connector/task status view and a fresh Airflow component-health view from their local REST endpoints. Updated the M3, M4 and M5 evidence notes and the top-level evidence index. Updated the M4 live status record.
+
+**Verified:** Kafka Connect returned `atlas-wellops-cmms` connector state `RUNNING` and task 0 state `RUNNING` on worker `172.23.0.5:8083`, version `3.5.2.Final`, at 2026-12-29 12:51:44 local PC time. Airflow `/api/v2/monitor/health` reported MetaDatabase, Scheduler and DAG Processor healthy; Triggerer status and heartbeat were null at 12:51:48 local PC time. Both endpoint screenshots were opened and visually checked. M3 detail crops were generated from the existing model screenshot only.
+
+**Decisions:** Kept the M3 source screenshot as the original source of truth; the new crops add readability, not new model evidence. Used direct REST endpoint data for M4/M5 rather than claiming a new full application workflow. The Triggerer is documented as unconfigured in the current Compose deployment, not as a failed service. No replay, database mutation, application logic change, commit, push, or Notion update was made.
+
+**Broke / fixed:** The first raw JSON browser capture was too small to read. Replaced it with a formatted browser view that preserves the exact endpoint response and capture timestamp. The Power BI Desktop process was not running during this pass, so no fresh Desktop screenshot or refresh was possible; the prior refresh limitation remains open.
+
+**Next:** M6 remains the next build milestone. To strengthen M3 further, start Power BI Desktop and capture a fresh model/report view when the application is available; do not claim a full refresh until it completes.
+
+**Open questions:** M3 full UI refresh and report-page evidence remain open. M4 replay evidence is still historical (2026-12-15), not a fresh end-to-end replay.
+
+### Session 14 — 2026-12-28 — M1–M5 screenshot verification
+
+**Built:** Added explicit photo-status notes to the M1, M2, M4 and M5 evidence indexes and updated the top-level evidence index. Preserved the existing genuine Power BI model-view screenshot for M3.
+
+**Verified:** Confirmed the local Docker stack had healthy Airflow API, Airflow scheduler, Airflow DAG processor and Kafka Connect containers; Kafka was healthy and Spark was running. Airflow responded on port 8080. Kafka Connect REST returned the connector list containing `atlas-wellops-cmms`. The existing M3 model-view image remains the only verified application screenshot in the evidence pack.
+
+**Decisions:** Did not retain desktop captures that showed unrelated browser content. M1, M2, M4 and M5 remain without verified photos. No application logic, source data, replay state or Notion records were changed.
+
+**Broke / fixed:** Desktop Commander could execute screen capture, but foreground-window switching did not reliably bring the target application to the screen. The resulting unrelated captures were moved outside the repository to the local temporary folder `AppData\Local\Temp\atlas-rejected-evidence-captures` and excluded from the evidence pack.
+
+**Next:** Capture M1, M2, M4 and M5 from the correct application windows with a working interactive screenshot path. M6 remains the next build milestone.
+
+**Open questions:** The existing M3 screenshot covers the Power BI model view only. The full Power BI UI refresh limitation remains open.
+
+### Session 13 — 2026-12-28 — M1–M5 evidence consolidation
+
+**Built:** Added a top-level evidence index and dedicated M1, M2, M3, and M4 evidence packs. Added small synthetic data samples for M1. Generated the missing printable M3 Power BI readiness PDF from the existing Markdown report. M5 evidence was inspected and its existing index retained.
+
+**Verified:** Re-ran the full repository test suite: 89 passed, one upstream AnyIO/Pytest deprecation warning. Re-ran dbt Core 1.12.8 tests: Silver 20/20 passed and Gold 72/72 passed. Recounted the active Bronze lake: 1,152 Parquet files, 33,395,880 rows, 34 dataset folders. Verified the M3 PBIX, model-view image, readiness report and generated PDF. Confirmed the M5 evidence folder contains Airflow, Kafka, Debezium, freshness, reconciliation, incident and test records.
+
+**Decisions:** Kept historical end-to-end replay and rebuild results labelled with their original dates. Did not rerun Silver rebuild or Kafka/Spark replay because those operations rewrite lake outputs or write to Kafka and the operational database. Used the dbt Core 1.12.8 executable explicitly because the default command resolves to dbt 2.0.20, which is incompatible with this project's Postgres adapter.
+
+**Broke / fixed:** The first dbt test attempts used the default dbt 2.0.20 command and failed on unsupported adapter/environment configuration. Re-ran with dbt Core 1.12.8 and the project runtime environment; all 92 current dbt tests passed.
+
+**Next:** M6 remains the next milestone. No application logic was changed in this evidence pass.
+
+**Open questions:** The historical M1 idempotency and M2 deterministic rebuild outputs were not preserved as original terminal transcripts; their recorded results remain in Sessions 5 and 6. M4 end-to-end replay results are historical, not a fresh replay. M3's full UI refresh limitation remains open.
+
+### Session 12 — 2026-12-28 — Milestone M5 (complete)
+
+**Built:** Added `scripts.atlas_observability` for field-level daily-report freshness, Debezium connector health, and five cross-layer/invariant reconciliations. Added the five-minute `atlas_observability` DAG. Added shared success/failure callbacks to all three Atlas DAGs; task execution timeouts enforce runtime deadlines under Airflow 3. Added runbooks for freshness, pipeline failure, reconciliation failure, campaign P90, campaign NPT, well anomaly, and rig-engine RUL. Added M5 evidence capture under `docs/evidence/m5/`.
+
+**Verified:** Kafka reports all eight Atlas topics. Debezium connector `atlas-wellops-cmms` and task 0 are RUNNING. Airflow parsed the three Atlas DAGs with no import errors; the observability DAG is unpaused and both scheduled and manual runs succeeded. Freshness records show all three field feeds and Debezium health as healthy after recovery. Five reconciliation checks passed: phase hours versus daily reports, cost variance identity, closed WCE versus final actual, phase execution row count, and daily report row count. INCIDENT_001 was detected and resolved. Fault-injection timeline: simulated onset timestamp 2026-12-28 19:31:26.270Z (backdated by the test harness), monitor detection 19:33:26.270Z, resolution 19:33:32.258Z; recorded time-to-detect 120 seconds and time-to-resolve 126 seconds. These are controlled test timings, not a live outage duration. Ruff and compileall passed; pytest passed 89 tests with one upstream AnyIO/Pytest deprecation warning.
+
+**Decisions:** Freshness compares each field's latest daily-report event date with that field's latest campaign actual end date; this avoids false alarms caused by different historical field timelines. Debezium connector health is recorded separately. INCIDENT_001 injects a three-day stale watermark and does not modify source rows. A real upstream outage would also require restoring the feed and backfilling missing data. Airflow 3 does not support the legacy SLA callback, so task execution timeouts provide deadline enforcement.
+
+**Broke / fixed:** The first freshness comparison incorrectly compared field timelines with each other and marked two healthy historical feeds stale. Changed the check to compare each field against its own expected campaign end date. The first in-container connector check used localhost; configured the Kafka Connect service hostname for Airflow tasks.
+
+**Next:** Begin M6: finish the ten-page Power BI report, field-level RLS tests, PBIP/PDF exports, README walkthrough, and demo.
+
+**Open questions:** M6 remains open. INCIDENT_002 remains a stretch exercise.
 
 ### Session 11 — 2026-12-15 — Milestone M4 (complete)
 

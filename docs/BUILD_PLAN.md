@@ -2,7 +2,7 @@
 
 No dates. A milestone is done only when its exit criteria are verified and logged in `BUILD_LOG.md`. The "You should be able to explain" lines are self-checks for you, not a quiz from anyone else.
 
-**Progress (2026-12-15):** M0 through M4 are complete. M3 has a saved and MCP-validated Power BI Import model, passing CI checks, a full Gold build, and captured evidence. M4 has live CDC, replay, Spark alerts, DLQ, and detection-lead evidence. M5 and later remain planned.
+**Progress (2026-12-29):** M0 through M5 are complete. M1–M5 evidence is consolidated under `docs/evidence/`; fresh verification on 2026-12-28 passed 89 pytest tests, 20 Silver dbt tests, and 72 Gold dbt tests. On 2026-12-29, Kafka Connect connector/task health and Airflow component health were freshly captured. M3 model detail crops were derived from the original Power BI screenshot; no new Desktop capture or refresh was possible because Power BI Desktop was not running. M5 freshness monitoring, Airflow callbacks, scheduled cross-layer reconciliations, alert runbooks, and INCIDENT_001 are implemented and verified. M6 remains open.
 
 **Cut line:** if time runs short, trim M5 extras and M6 polish first. M0–M4 are the core.
 
@@ -93,13 +93,13 @@ No dates. A milestone is done only when its exit criteria are verified and logge
 
 ---
 
-## M5 — Observability and incident response
+## M5 — Observability and incident response (complete; see BUILD_LOG.md Session 12)
 
 **Deliverables**
 
-- `atlas_freshness_monitor`, failure and SLA callbacks on every DAG, cross-layer and invariant reconciliations scheduled into `obs`.
+- `atlas_observability` runs every five minutes, checking field-level daily-report freshness and Debezium connector health. Atlas DAGs log success/failure callbacks to `obs.pipeline_runs`; task execution timeouts enforce runtime limits. Airflow 3 no longer supports the legacy SLA callback, so timeouts are used for deadline enforcement. Cross-layer and invariant reconciliations are scheduled into `obs`.
 - Runbooks for each alert type in `docs/runbooks/`.
-- **INCIDENT_001:** silent feed drop at Orion West injected, caught by the freshness monitor, triaged, fixed (restore, backfill, re-run affected Gold), written up with time-to-detect and time-to-resolve in `obs.incidents`.
+- **INCIDENT_001:** inject a three-day stale Orion West feed watermark, catch it with the freshness monitor, clear the injected lag, and verify recovery. Record detection and resolution in `obs.incidents`. This controlled test does not mutate source rows; a real upstream outage would also require feed restoration and backfill.
 - Stretch: INCIDENT_002, the campaign tracker stalls during a live replay.
 
 **Exit criteria:** the incident is caught by the monitor, not by eye; the postmortem names a concrete design change.

@@ -1,0 +1,13 @@
+﻿__consumer_offsets
+__debezium-heartbeat.atlas
+atlas.alerts
+atlas.cmms.work_orders
+atlas.dlq
+atlas.scada.rig_engine_sensors
+atlas.scada.well_sensors
+atlas.wellops.daily_report
+atlas.wellops.npt_event
+atlas.wellops.phase_execution
+connect_configs
+connect_offsets
+connect_statuses

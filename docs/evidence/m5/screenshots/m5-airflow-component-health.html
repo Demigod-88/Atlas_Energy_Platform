@@ -1,0 +1,17 @@
+﻿<!doctype html><html><head><meta charset='utf-8'><style>body{margin:0;background:#101827;color:#e8eef8;font:20px Segoe UI,Arial;padding:48px}h1{font-size:34px;margin:0 0 8px}p{color:#9eb0c9;margin:0 0 26px}.panel{background:#182438;border:1px solid #34445d;border-radius:14px;padding:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px Consolas,monospace;line-height:1.6;color:#bde3c7}.stamp{margin-top:22px;color:#91a3bd;font-size:16px}</style></head><body><h1>ATLAS | M5 AIRFLOW COMPONENT HEALTH</h1><p>Live Airflow monitor health endpoint. Null Triggerer means no Triggerer service is configured.</p><div class='panel'><pre>{
+    &quot;metadatabase&quot;:  {
+                         &quot;status&quot;:  &quot;healthy&quot;
+                     },
+    &quot;scheduler&quot;:  {
+                      &quot;status&quot;:  &quot;healthy&quot;,
+                      &quot;latest_scheduler_heartbeat&quot;:  &quot;2026-12-29T12:51:38.753070+00:00&quot;
+                  },
+    &quot;triggerer&quot;:  {
+                      &quot;status&quot;:  null,
+                      &quot;latest_triggerer_heartbeat&quot;:  null
+                  },
+    &quot;dag_processor&quot;:  {
+                          &quot;status&quot;:  &quot;healthy&quot;,
+                          &quot;latest_dag_processor_heartbeat&quot;:  &quot;2026-12-29T12:51:40.533463+00:00&quot;
+                      }
+}</pre></div><div class='stamp'>Live endpoint capture: http://localhost:8080/api/v2/monitor/health<br>Captured: 2026-12-29 12:51:48 +00:00</div></body></html>

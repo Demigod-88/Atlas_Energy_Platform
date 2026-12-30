@@ -1,0 +1,11 @@
+M4 live Kafka Connect status check
+Captured: 2026-12-29 12:51:44 (local PC time)
+Endpoint: GET http://localhost:8083/connectors/atlas-wellops-cmms/status
+Connector: atlas-wellops-cmms
+Connector state: RUNNING
+Worker ID: 172.23.0.5:8083
+Task 0 state: RUNNING
+Task 0 worker: 172.23.0.5:8083
+Version: 3.5.2.Final
+
+A formatted browser capture of this exact live response is saved at screenshots/m4-kafka-connect-task-status.png. This verifies connector/task health only; it does not prove a fresh end-to-end source-to-sink replay. Replay evidence remains historical (2026-12-15).

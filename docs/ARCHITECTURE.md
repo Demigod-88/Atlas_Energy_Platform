@@ -130,11 +130,10 @@ Assumptions: cost of delay is a screening estimate using planned initial rate, p
 | `atlas_silver_build` | `dbt-duckdb` run and test, quarantine |
 | `atlas_publish_stg` | Silver → Postgres `stg` via DuckDB's Postgres extension |
 | `atlas_gold_build` | `dbt-postgres` build, then docs |
-| `atlas_dq_checks` | DuckDB data quality checks into `obs.dq_results` |
-| `atlas_freshness_monitor` | Frequent check of source freshness into `obs.freshness` |
+| `atlas_observability` | Every five minutes, check field-level source freshness and Debezium connector health; run cross-layer reconciliations into `obs` |
 | `atlas_campaign_replay` | Triggers the campaign simulator for a chosen campaign |
 
-Handoffs use Airflow Assets where possible. Every DAG has `on_failure_callback`; time-critical tasks carry SLAs with `sla_miss_callback`.
+Every Atlas DAG has success and failure callbacks that record run status in `obs.pipeline_runs`. Task `execution_timeout` values enforce runtime deadlines; Airflow 3 does not support the legacy SLA callback.
 
 ## 11. Observability
 

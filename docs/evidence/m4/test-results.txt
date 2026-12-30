@@ -1,0 +1,6 @@
+M4 streaming test coverage
+Date: 2026-12-28
+Command: python -m pytest -q
+Full repository result: 89 passed, 1 upstream AnyIO/Pytest deprecation warning.
+Historical M4-specific streaming test result: 6 passed, recorded in BUILD_LOG Session 11.
+The current suite is unit-test evidence. It does not replace the historical end-to-end Kafka/Spark replay evidence.

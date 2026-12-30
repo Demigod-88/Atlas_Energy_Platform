@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v07",
+  "position": {
+    "x": 30,
+    "y": 541,
+    "z": 7,
+    "width": 916,
+    "height": 245,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Source freshness'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obs_freshness"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "obs_freshness.source",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obs_freshness"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "obs_freshness.status",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obs_freshness"
+                    }
+                  },
+                  "Property": "last_event_ts"
+                }
+              },
+              "queryRef": "obs_freshness.last_event_ts",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obs_freshness"
+                    }
+                  },
+                  "Property": "lag_seconds"
+                }
+              },
+              "queryRef": "obs_freshness.lag_seconds",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obs_freshness"
+                    }
+                  },
+                  "Property": "checked_at"
+                }
+              },
+              "queryRef": "obs_freshness.checked_at",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

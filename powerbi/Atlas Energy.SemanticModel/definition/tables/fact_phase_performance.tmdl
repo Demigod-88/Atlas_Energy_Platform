@@ -1,0 +1,197 @@
+/// Grain: well x phase. Planned vs actual time and AFE/WCE/actual cost with exact time/rate/other decomposition.
+table fact_phase_performance
+	lineageTag: 24d6f780-5897-48de-aea9-583f883c0878
+
+	column well_id
+		dataType: string
+		isHidden
+		lineageTag: aa54fb08-f1e3-4d44-a826-456667afb14a
+		summarizeBy: none
+		sourceColumn: well_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase_code
+		dataType: string
+		isHidden
+		lineageTag: 2f5796d2-4482-4735-ae5f-d9eab84e981c
+		summarizeBy: none
+		sourceColumn: phase_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: 910e97cd-68a4-436d-8f74-ec157214b1c1
+		summarizeBy: none
+		sourceColumn: drillship_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_in_campaign
+		dataType: int64
+		lineageTag: b8e37ba0-b80a-4c1c-8ac9-ec7af2967d66
+		summarizeBy: sum
+		sourceColumn: sequence_in_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_start_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 36def00a-373e-4787-8dca-ccbef1386485
+		summarizeBy: none
+		sourceColumn: planned_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_end_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3d9cd6bd-3613-488f-b152-517dd168aa35
+		summarizeBy: none
+		sourceColumn: planned_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_hours_p10
+		dataType: decimal
+		lineageTag: 32246b3f-c909-4378-a2e3-ce60fe5ac881
+		summarizeBy: sum
+		sourceColumn: planned_hours_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_hours_p50
+		dataType: decimal
+		lineageTag: 3b5cba27-5ecb-433f-a388-b6684d17cc7d
+		summarizeBy: sum
+		sourceColumn: planned_hours_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_hours_p90
+		dataType: decimal
+		lineageTag: c925bcc6-2cd0-4742-884c-b8bf627f6b38
+		summarizeBy: sum
+		sourceColumn: planned_hours_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_hours
+		dataType: decimal
+		lineageTag: 6146d09b-5302-4ac1-8ca9-6dbc7472d886
+		summarizeBy: sum
+		sourceColumn: actual_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column npt_hours
+		dataType: decimal
+		lineageTag: 244b4aff-7fa7-45fb-816d-0635651f537d
+		summarizeBy: sum
+		sourceColumn: npt_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_start_ts_utc
+		dataType: dateTime
+		lineageTag: b1572897-e054-468c-9460-e39890effc7f
+		summarizeBy: none
+		sourceColumn: actual_start_ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_end_ts_utc
+		dataType: dateTime
+		lineageTag: 97b670a8-b590-4c0a-b597-010252b14986
+		summarizeBy: none
+		sourceColumn: actual_end_ts_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column afe_usd
+		dataType: decimal
+		lineageTag: bd31caf4-5518-4c36-8194-096bc4188e37
+		summarizeBy: sum
+		sourceColumn: afe_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column wce_latest_usd
+		dataType: decimal
+		lineageTag: 2471f498-4e08-46e3-87fa-ac5dc1989962
+		summarizeBy: sum
+		sourceColumn: wce_latest_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_cost_usd
+		dataType: decimal
+		lineageTag: aab55716-7a50-4182-8180-9d592b30b756
+		summarizeBy: sum
+		sourceColumn: actual_cost_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_variance_usd
+		dataType: decimal
+		lineageTag: 7a44ed20-34f0-4727-aebe-eb53997cd996
+		summarizeBy: sum
+		sourceColumn: cost_variance_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_effect_usd
+		dataType: decimal
+		lineageTag: 342bf1f8-85ae-448d-b064-e0c1bbe0313f
+		summarizeBy: sum
+		sourceColumn: time_effect_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate_effect_usd
+		dataType: decimal
+		lineageTag: fe48f709-d0e2-46bc-bd33-26d4ad9b05c8
+		summarizeBy: sum
+		sourceColumn: rate_effect_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_effect_usd
+		dataType: decimal
+		lineageTag: 3ac22034-867a-410c-8de6-8bc76cc8f3c4
+		summarizeBy: sum
+		sourceColumn: other_effect_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_variance_hours
+		dataType: decimal
+		lineageTag: bca4f939-3dab-48e3-8b09-bb11ec024910
+		summarizeBy: sum
+		sourceColumn: time_variance_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_overrun_pct
+		dataType: decimal
+		lineageTag: cfb74df0-bc92-4abe-83a9-b1823b2bb0df
+		summarizeBy: sum
+		sourceColumn: time_overrun_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_minus_afe_usd
+		dataType: decimal
+		lineageTag: de336b9c-3089-45a7-991d-b5d2e04145b0
+		summarizeBy: sum
+		sourceColumn: actual_minus_afe_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_phase_performance = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_phase_performance"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","drillship_id","sequence_in_campaign","planned_start_date","planned_end_date","planned_hours_p10","planned_hours_p50","planned_hours_p90","actual_hours","npt_hours","actual_start_ts_utc","actual_end_ts_utc","afe_usd","wce_latest_usd","actual_cost_usd","cost_variance_usd","time_effect_usd","rate_effect_usd","other_effect_usd","time_variance_hours","time_overrun_pct","actual_minus_afe_usd"}) in R
+

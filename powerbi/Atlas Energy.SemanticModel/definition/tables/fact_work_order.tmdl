@@ -1,0 +1,79 @@
+table fact_work_order
+	lineageTag: 9955a0b1-eec3-4a38-aefb-7d81601acc95
+
+	column work_order_id
+		dataType: string
+		isHidden
+		lineageTag: b46a1206-163f-489a-8909-12ee4c9099ae
+		sourceColumn: work_order_id
+
+	column equipment_id
+		dataType: string
+		isHidden
+		lineageTag: eab4cacc-65f0-47ec-bb9b-3e57d3b0203e
+		sourceColumn: equipment_id
+
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: faa79ec5-ccdb-45a7-8243-62a7c5f1fc4e
+		sourceColumn: drillship_id
+
+	column technician_id
+		dataType: string
+		lineageTag: 6328e5b0-a675-4d27-9474-46d83df9b80b
+		sourceColumn: technician_id
+
+	column fault_code_id
+		dataType: string
+		isHidden
+		lineageTag: 9283fbc1-b609-43bf-a4d4-ca82c5545a83
+		sourceColumn: fault_code_id
+
+	column linked_npt_id
+		dataType: string
+		lineageTag: 99721cbe-4aa7-44a4-90e7-bb4c1f24c37e
+		sourceColumn: linked_npt_id
+
+	column opened_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a27a31f3-66f2-4296-9331-74c999923bdd
+		sourceColumn: opened_date
+
+	column closed_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: c2d07b69-e8f9-4321-974a-2724fc424aff
+		sourceColumn: closed_date
+
+	column wo_type
+		dataType: string
+		lineageTag: c2787623-14de-4582-a0b8-4f60aa073168
+		sourceColumn: wo_type
+
+	column priority
+		dataType: string
+		lineageTag: db08c767-7e96-4503-a7ad-5519ae0fd162
+		sourceColumn: priority
+
+	column status
+		dataType: string
+		lineageTag: aa7d38e5-f297-4710-bd8e-3131474f07ed
+		sourceColumn: status
+
+	column duration_hours
+		dataType: decimal
+		lineageTag: 63407667-6caf-4152-9d2c-26d7a6590c90
+		summarizeBy: none
+		sourceColumn: duration_hours
+
+	column backlog_flag
+		dataType: boolean
+		lineageTag: 0456c214-0aba-4eef-843f-0bee777203ef
+		sourceColumn: backlog_flag
+
+	partition fact_work_order = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_work_order"]}[Data], R = Table.SelectColumns(T,{"work_order_id","equipment_id","drillship_id","technician_id","fault_code_id","linked_npt_id","opened_date","closed_date","wo_type","priority","status","duration_hours","backlog_flag"}) in R
+

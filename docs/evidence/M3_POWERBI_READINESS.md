@@ -49,7 +49,7 @@ The model also reproduces the planted M3 signals:
 - Ruff: passed
 - SQLFluff: passed
 - Generator tests: 83 passed
-- DAG import check: no project-local DAG files; documented skip
+- DAG import check (2026-12-15 snapshot): no project-local DAG files existed at that time; documented skip. Atlas Airflow DAGs were added later under `dags/` for M5 and are covered by the M5 import/run evidence.
 - dbt fixture build: 2 passed
 - Full Gold dbt build: 138 passed, 0 warnings, 0 errors
 

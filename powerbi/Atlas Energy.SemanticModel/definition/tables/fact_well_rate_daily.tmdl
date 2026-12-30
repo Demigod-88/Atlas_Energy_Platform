@@ -1,0 +1,73 @@
+/// Grain: well x day. data_origin = real (Volve) or synthetic.
+table fact_well_rate_daily
+	lineageTag: ef14b659-1a3a-4798-9486-31556ddf4860
+
+	column well_id
+		dataType: string
+		isHidden
+		lineageTag: 0c03406d-0dc7-4571-a682-edf1a454c3c3
+		sourceColumn: well_id
+
+	column rate_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ed1a1552-1fc7-42da-8133-92d94dfe6288
+		sourceColumn: rate_date
+
+	column oil_sm3
+		dataType: decimal
+		lineageTag: be5bfa8f-0503-4ba3-abe1-caeac09c2172
+		summarizeBy: none
+		sourceColumn: oil_sm3
+
+	column gas_sm3
+		dataType: decimal
+		lineageTag: 8b31c97b-db87-4790-af83-58faa2faffdc
+		summarizeBy: none
+		sourceColumn: gas_sm3
+
+	column water_sm3
+		dataType: decimal
+		lineageTag: 97b689e6-3696-4b79-8b76-896c70cf58b0
+		summarizeBy: none
+		sourceColumn: water_sm3
+
+	column injection_water_sm3
+		dataType: decimal
+		lineageTag: c7331d90-751c-4b55-b9c7-16ca4de4cb84
+		summarizeBy: none
+		sourceColumn: injection_water_sm3
+
+	column injection_gas_sm3
+		dataType: decimal
+		lineageTag: c7b55308-65cd-42de-8694-36e440d040f6
+		summarizeBy: none
+		sourceColumn: injection_gas_sm3
+
+	column on_stream_hours
+		dataType: decimal
+		lineageTag: 29e0dcb9-c5ea-44f0-8c11-df45a45c6cec
+		summarizeBy: none
+		sourceColumn: on_stream_hours
+
+	column data_origin
+		dataType: string
+		lineageTag: 533d4d3e-b011-44d7-b20f-8410858a069a
+		sourceColumn: data_origin
+
+	column boe
+		dataType: decimal
+		lineageTag: 2bc16c78-a7c7-4f9f-9950-eacb3e764650
+		summarizeBy: none
+		sourceColumn: boe
+
+	column estimated_revenue_usd
+		dataType: decimal
+		lineageTag: f4584310-75f1-4c99-9865-de8692b4795f
+		summarizeBy: none
+		sourceColumn: estimated_revenue_usd
+
+	partition fact_well_rate_daily = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_well_rate_daily"]}[Data], R = Table.SelectColumns(T,{"well_id","rate_date","oil_sm3","gas_sm3","water_sm3","injection_water_sm3","injection_gas_sm3","on_stream_hours","data_origin","boe","estimated_revenue_usd"}) in R
+

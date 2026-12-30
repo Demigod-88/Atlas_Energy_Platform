@@ -1,0 +1,100 @@
+/// Current engine run per equipment_id (SCD2 filtered to is_current).
+table dim_equipment
+	lineageTag: 58fe185c-c36c-46f6-ab70-6ec3a28d24ae
+
+	column equipment_id
+		dataType: string
+		isKey
+		lineageTag: 73db5293-dbe3-428b-acdb-e24a4b2e33d1
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: cfa82575-ba09-4a58-b4fe-3ef08004b1ac
+		summarizeBy: none
+		sourceColumn: drillship_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_type
+		dataType: string
+		lineageTag: 0ed5fb1f-8042-45ee-91d1-89fbd71661ca
+		summarizeBy: none
+		sourceColumn: equipment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_unit
+		dataType: int64
+		lineageTag: db9117a1-d019-4e5b-a751-d8692ad6ac15
+		summarizeBy: sum
+		sourceColumn: source_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_subset
+		dataType: string
+		lineageTag: 0c9280b4-f2df-41eb-abfc-36bd7dabb68f
+		summarizeBy: none
+		sourceColumn: source_subset
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_no
+		dataType: int64
+		lineageTag: 4dc0cbed-6cdd-4d02-abc3-8677466ab5c3
+		summarizeBy: sum
+		sourceColumn: run_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: bebab645-7b8d-49ff-8271-e6ab1cc44f1c
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ed8adb42-dfdd-4b9b-8b2c-b34f95921a88
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cycles
+		dataType: int64
+		lineageTag: 60ce5352-9d54-4261-86b2-45051e856caa
+		summarizeBy: sum
+		sourceColumn: unit_cycles
+
+		annotation SummarizationSetBy = Automatic
+
+	column cycles_used
+		dataType: int64
+		lineageTag: 3b2ac0dc-c0b5-4b7b-8402-09310f57d981
+		summarizeBy: sum
+		sourceColumn: cycles_used
+
+		annotation SummarizationSetBy = Automatic
+
+	column ends_in_failure
+		dataType: boolean
+		lineageTag: ab0c21dd-3c55-459e-9679-2ea2d91c6709
+		summarizeBy: none
+		sourceColumn: ends_in_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_equipment = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T0 = S{[Schema="gold",Item="dim_equipment"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"equipment_id","drillship_id","equipment_type","source_unit","source_subset","run_no","valid_from","valid_to","unit_cycles","cycles_used","ends_in_failure"}) in R
+

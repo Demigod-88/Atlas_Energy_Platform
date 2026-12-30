@@ -1,0 +1,6 @@
+campaign_id,campaign_name,field_id,primary_drillship_id,planned_start_date,planned_end_date,actual_start_date,actual_end_date,planned_well_count,status
+C01,Jubilee Alpha Campaign 1,JA,DS-01,2015-03-01,2016-06-20,2015-03-01,2016-05-21,12,complete
+C02,Orion West Campaign 1,OW,DS-02,2015-09-01,2016-12-06,2015-09-01,2017-01-06,10,complete
+C03,Jubilee Alpha Campaign 2,JA,DS-03,2016-02-01,2017-05-03,2016-02-01,2017-08-03,11,complete
+C04,Manta Deep Campaign 1,MD,DS-01,2017-02-01,2018-09-05,2017-02-01,2018-07-25,11,complete
+C05,Manta Deep Campaign 2,MD,DS-04,2017-06-01,2018-12-25,2017-06-01,2018-12-09,11,complete

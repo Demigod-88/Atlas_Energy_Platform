@@ -1,0 +1,234 @@
+relationship dim_well_field
+	fromColumn: dim_well.field_id
+	toColumn: dim_field.field_id
+
+relationship dim_well_campaign
+	fromColumn: dim_well.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship dim_well_welltype
+	fromColumn: dim_well.well_type
+	toColumn: dim_well_type.well_type
+
+relationship dim_well_design
+	fromColumn: dim_well.completion_design
+	toColumn: dim_completion_design.design_code
+
+relationship rate_drillship
+	fromColumn: dim_drillship_rate.drillship_id
+	toColumn: dim_drillship.drillship_id
+
+relationship perf_well
+	fromColumn: fact_phase_performance.well_id
+	toColumn: dim_well.well_id
+
+relationship costline_well
+	fromColumn: fact_phase_cost_line.well_id
+	toColumn: dim_well.well_id
+
+relationship wce_well
+	fromColumn: fact_wce_snapshot.well_id
+	toColumn: dim_well.well_id
+
+relationship delivery_well
+	fromColumn: fact_well_delivery.well_id
+	toColumn: dim_well.well_id
+
+relationship dailyops_well
+	fromColumn: fact_daily_operations.well_id
+	toColumn: dim_well.well_id
+
+relationship npt_well
+	fromColumn: fact_npt_event.well_id
+	toColumn: dim_well.well_id
+
+relationship injtest_well
+	fromColumn: fact_injectivity_test.well_id
+	toColumn: dim_well.well_id
+
+relationship rate_well
+	fromColumn: fact_well_rate_daily.well_id
+	toColumn: dim_well.well_id
+
+relationship integrity_well
+	fromColumn: fact_integrity_inspection.well_id
+	toColumn: dim_well.well_id
+
+relationship event_well
+	fromColumn: fact_well_event.well_id
+	toColumn: dim_well.well_id
+
+relationship perf_phase
+	fromColumn: fact_phase_performance.phase_code
+	toColumn: dim_phase.phase_code
+
+relationship costline_phase
+	fromColumn: fact_phase_cost_line.phase_code
+	toColumn: dim_phase.phase_code
+
+relationship wce_phase
+	fromColumn: fact_wce_snapshot.phase_code
+	toColumn: dim_phase.phase_code
+
+relationship dailyops_phase
+	fromColumn: fact_daily_operations.phase_code
+	toColumn: dim_phase.phase_code
+
+relationship npt_phase
+	fromColumn: fact_npt_event.phase_code
+	toColumn: dim_phase.phase_code
+
+relationship hse_phase
+	fromColumn: fact_hse_incident.phase_code
+	toColumn: dim_phase.phase_code
+
+relationship costline_costcat
+	fromColumn: fact_phase_cost_line.cost_category
+	toColumn: dim_cost_category.cost_category
+
+relationship wce_costcat
+	fromColumn: fact_wce_snapshot.cost_category
+	toColumn: dim_cost_category.cost_category
+
+relationship opex_costcat
+	fromColumn: fact_field_opex.cost_category
+	toColumn: dim_cost_category.cost_category
+
+relationship npt_cause
+	fromColumn: fact_npt_event.cause_category
+	toColumn: dim_npt_cause.cause_category
+
+relationship hse_category
+	fromColumn: fact_hse_incident.hse_category
+	toColumn: dim_hse_category.hse_category
+
+relationship hse_field
+	fromColumn: fact_hse_incident.field_id
+	toColumn: dim_field.field_id
+
+relationship opex_field
+	fromColumn: fact_field_opex.field_id
+	toColumn: dim_field.field_id
+
+relationship perf_drillship
+	fromColumn: fact_phase_performance.drillship_id
+	toColumn: dim_drillship.drillship_id
+
+relationship npt_drillship
+	fromColumn: fact_npt_event.drillship_id
+	toColumn: dim_drillship.drillship_id
+
+relationship hse_drillship
+	fromColumn: fact_hse_incident.drillship_id
+	toColumn: dim_drillship.drillship_id
+
+relationship wo_drillship
+	fromColumn: fact_work_order.drillship_id
+	toColumn: dim_drillship.drillship_id
+
+relationship engine_drillship
+	fromColumn: fact_rig_engine_health.drillship_id
+	toColumn: dim_drillship.drillship_id
+
+relationship engine_equipment
+	fromColumn: fact_rig_engine_health.equipment_id
+	toColumn: dim_equipment.equipment_id
+
+relationship wo_equipment
+	fromColumn: fact_work_order.equipment_id
+	toColumn: dim_equipment.equipment_id
+
+relationship npt_equipment
+	fromColumn: fact_npt_event.equipment_id
+	toColumn: dim_equipment.equipment_id
+
+relationship wo_faultcode
+	fromColumn: fact_work_order.fault_code_id
+	toColumn: dim_fault_code.fault_code_id
+
+relationship perf_date_plannedstart
+	fromColumn: fact_phase_performance.planned_start_date
+	toColumn: dim_date.date_day
+
+relationship wce_date
+	fromColumn: fact_wce_snapshot.snapshot_date
+	toColumn: dim_date.date_day
+
+relationship delivery_date_delivered
+	fromColumn: fact_well_delivery.actual_delivery_date
+	toColumn: dim_date.date_day
+
+relationship dailyops_date
+	fromColumn: fact_daily_operations.report_date
+	toColumn: dim_date.date_day
+
+relationship npt_date
+	fromColumn: fact_npt_event.event_date
+	toColumn: dim_date.date_day
+
+relationship injtest_date
+	fromColumn: fact_injectivity_test.test_date
+	toColumn: dim_date.date_day
+
+relationship rate_date
+	fromColumn: fact_well_rate_daily.rate_date
+	toColumn: dim_date.date_day
+
+relationship integrity_date_inspected
+	fromColumn: fact_integrity_inspection.inspection_date
+	toColumn: dim_date.date_day
+
+relationship event_date
+	fromColumn: fact_well_event.event_date
+	toColumn: dim_date.date_day
+
+relationship engine_date
+	fromColumn: fact_rig_engine_health.engine_date
+	toColumn: dim_date.date_day
+
+relationship wo_date_opened
+	fromColumn: fact_work_order.opened_date
+	toColumn: dim_date.date_day
+
+relationship hse_date
+	fromColumn: fact_hse_incident.incident_date
+	toColumn: dim_date.date_day
+
+relationship opex_date
+	fromColumn: fact_field_opex.month
+	toColumn: dim_date.date_day
+
+relationship brent_date
+	fromColumn: fact_commodity_price_daily.price_date
+	toColumn: dim_date.date_day
+
+relationship perf_date_plannedend
+	isActive: false
+	fromColumn: fact_phase_performance.planned_end_date
+	toColumn: dim_date.date_day
+
+relationship delivery_date_plannedfirstrate
+	isActive: false
+	fromColumn: fact_well_delivery.planned_first_rate_date
+	toColumn: dim_date.date_day
+
+relationship delivery_date_actualfirstrate
+	isActive: false
+	fromColumn: fact_well_delivery.actual_first_rate_date
+	toColumn: dim_date.date_day
+
+relationship delivery_date_firstwork
+	isActive: false
+	fromColumn: fact_well_delivery.actual_first_work_date
+	toColumn: dim_date.date_day
+
+relationship integrity_date_due
+	isActive: false
+	fromColumn: fact_integrity_inspection.due_date
+	toColumn: dim_date.date_day
+
+relationship wo_date_closed
+	isActive: false
+	fromColumn: fact_work_order.closed_date
+	toColumn: dim_date.date_day
+

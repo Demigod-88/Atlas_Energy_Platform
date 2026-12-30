@@ -1,0 +1,17 @@
+﻿<!doctype html><html><head><meta charset='utf-8'><style>body{margin:0;background:#101827;color:#e8eef8;font:20px Segoe UI,Arial;padding:48px}h1{font-size:34px;margin:0 0 8px}p{color:#9eb0c9;margin:0 0 26px}.panel{background:#182438;border:1px solid #34445d;border-radius:14px;padding:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px Consolas,monospace;line-height:1.6;color:#bde3c7}.stamp{margin-top:22px;color:#91a3bd;font-size:16px}</style></head><body><h1>ATLAS | M4 CONNECTOR AND TASK STATUS</h1><p>Kafka Connect REST status. Connector and task must both be RUNNING.</p><div class='panel'><pre>{
+    &quot;name&quot;:  &quot;atlas-wellops-cmms&quot;,
+    &quot;connector&quot;:  {
+                      &quot;state&quot;:  &quot;RUNNING&quot;,
+                      &quot;worker_id&quot;:  &quot;172.23.0.5:8083&quot;,
+                      &quot;version&quot;:  &quot;3.5.2.Final&quot;
+                  },
+    &quot;tasks&quot;:  [
+                  {
+                      &quot;id&quot;:  0,
+                      &quot;state&quot;:  &quot;RUNNING&quot;,
+                      &quot;worker_id&quot;:  &quot;172.23.0.5:8083&quot;,
+                      &quot;version&quot;:  &quot;3.5.2.Final&quot;
+                  }
+              ],
+    &quot;type&quot;:  &quot;source&quot;
+}</pre></div><div class='stamp'>Live endpoint capture: http://localhost:8083/connectors/atlas-wellops-cmms/status<br>Captured: 2026-12-29 12:51:44 +00:00</div></body></html>

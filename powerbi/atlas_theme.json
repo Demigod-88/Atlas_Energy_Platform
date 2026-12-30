@@ -1,0 +1,30 @@
+{
+  "name": "Atlas Offshore",
+  "dataColors": ["#0B3C5D", "#E8A317", "#1F7A8C", "#C8553D", "#5B8E7D", "#6C7A89", "#8C5E34", "#A9BCD0"],
+  "background": "#FFFFFF",
+  "foreground": "#14232F",
+  "tableAccent": "#E8A317",
+  "good": "#2E7D5B",
+  "neutral": "#E8A317",
+  "bad": "#B23A2E",
+  "maximum": "#0B3C5D",
+  "center": "#A9BCD0",
+  "minimum": "#F2F4F7",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0B1F2E" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#0B1F2E" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#4A5A68" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#0B3C5D" }
+  },
+  "visualStyles": {
+    "page": { "*": {
+      "background": [{ "color": { "solid": { "color": "#EEF1F4" } }, "transparency": 0 }],
+      "outspace": [{ "color": { "solid": { "color": "#0B1F2E" } } }]
+    } },
+    "*": { "*": {
+      "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+      "border": [{ "show": true, "color": { "solid": { "color": "#D5DCE3" } }, "radius": 8 }],
+      "title": [{ "show": true, "fontColor": { "solid": { "color": "#0B1F2E" } } }]
+    } }
+  }
+}

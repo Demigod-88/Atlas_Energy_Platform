@@ -1,0 +1,100 @@
+/// Grain: well x phase x category x snapshot.
+table fact_wce_snapshot
+	lineageTag: 2db6136b-5676-45d2-bfea-90d2e8624149
+
+	column well_id
+		dataType: string
+		isHidden
+		lineageTag: 011ce994-953a-46ea-ac99-ace0c4f3ab60
+		summarizeBy: none
+		sourceColumn: well_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase_code
+		dataType: string
+		isHidden
+		lineageTag: 044eb269-4426-4209-92c1-8ce96136dd40
+		summarizeBy: none
+		sourceColumn: phase_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_category
+		dataType: string
+		isHidden
+		lineageTag: 24c4e9fd-c382-4422-8ab7-dff3e117adb4
+		summarizeBy: none
+		sourceColumn: cost_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a51b56fa-033d-47ab-83d3-297a4e6ba8d0
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_seq
+		dataType: int64
+		lineageTag: f631adb1-fa5d-4ba4-9a6c-3a784ccbb5d3
+		summarizeBy: sum
+		sourceColumn: snapshot_seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column wce_amount_usd
+		dataType: decimal
+		lineageTag: e6a99a42-e6c2-4042-8b17-8658f9894c66
+		summarizeBy: sum
+		sourceColumn: wce_amount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column well_pct_complete
+		dataType: decimal
+		lineageTag: cb1af5f4-a58d-433e-b933-43a0acc33c05
+		summarizeBy: sum
+		sourceColumn: well_pct_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column completion_bucket
+		dataType: string
+		lineageTag: b7714ff7-b17c-4cb1-9f86-7673a419fa84
+		summarizeBy: none
+		sourceColumn: completion_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_actual_usd
+		dataType: decimal
+		lineageTag: c0044408-5a1f-4e0f-bb1d-91f272395e37
+		summarizeBy: sum
+		sourceColumn: final_actual_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column wce_error_usd
+		dataType: decimal
+		lineageTag: acffd5ea-e424-4ed2-a125-fd3510bb6eb1
+		summarizeBy: sum
+		sourceColumn: wce_error_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column wce_absolute_pct_error
+		dataType: decimal
+		lineageTag: d871c5f2-1ea1-44c4-8d46-8a907cbc13d9
+		summarizeBy: sum
+		sourceColumn: wce_absolute_pct_error
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_wce_snapshot = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_wce_snapshot"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","cost_category","snapshot_date","snapshot_seq","wce_amount_usd","well_pct_complete","completion_bucket","final_actual_usd","wce_error_usd","wce_absolute_pct_error"}) in R
+

@@ -1,0 +1,121 @@
+table dim_date
+	lineageTag: b3f22e8f-b981-4f22-9868-6f25f1ea1600
+	dataCategory: Time
+
+	column date_day
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 7018beb9-2146-4101-a6ec-4b830c453edc
+		summarizeBy: none
+		sourceColumn: date_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 0dbfae31-d9d9-4ee8-b734-f5daf6b563e8
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: db79c456-b255-43f0-b692-fff8fdf2faf2
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		lineageTag: d62f2b63-e601-4b62-a007-57740ec91fe4
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		lineageTag: 5613078e-6bcc-45e7-b9b2-d55d88d58101
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: a087e50c-d639-4ad3-a2fc-b1f3ed47ab8f
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_short
+		dataType: string
+		lineageTag: e9513149-ba01-45ef-b797-7601bf06aee2
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		lineageTag: 9927e272-3bdb-4349-92dc-8dccbca5e154
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_weekday
+		dataType: int64
+		lineageTag: 04b3b0d8-4f56-4e0c-ba28-988dc4c66b68
+		summarizeBy: sum
+		sourceColumn: iso_weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		lineageTag: a66c1835-3f56-4229-a843-14d419d96521
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: iso_weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 499bbfb4-981e-4672-b700-08fdaa1e3451
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b46324a3-3880-4f4d-8aee-03ee54aa61e6
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5196df93-3775-43a5-b613-07e5e4b3fde6
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_date"]}[Data], R = Table.SelectColumns(T,{"date_day","date_key","year","quarter","month","month_name","month_short","day_of_month","iso_weekday","weekday_name","is_weekend","week_start","month_start"}) in R
+

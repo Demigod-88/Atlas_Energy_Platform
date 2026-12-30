@@ -1,0 +1,17 @@
+Current dbt data-test rerun
+Date: 2026-12-28
+Executable: Python 3.13 Scripts dbt.exe
+dbt Core: 1.12.8
+
+dbt_silver:
+  37 models discovered
+  20 data tests
+  PASS=20 WARN=0 ERROR=0 SKIP=0
+  run_results generated_at: 2026-12-28T20:00:27.802373Z
+
+dbt_gold:
+  72 data tests
+  PASS=72 WARN=0 ERROR=0 SKIP=0
+  run_results generated_at: 2026-12-28T20:00:49.452988Z
+
+Note: the unqualified dbt command on this PC resolves to dbt 2.0.20, which does not support this project's Postgres adapter. The successful rerun used dbt Core 1.12.8 explicitly. The Silver test run used the configured DuckDB path and lake path. The Gold test run used the project environment loaded from the shared platform configuration.

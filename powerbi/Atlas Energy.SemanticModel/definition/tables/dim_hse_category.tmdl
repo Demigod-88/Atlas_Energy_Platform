@@ -1,0 +1,13 @@
+table dim_hse_category
+	lineageTag: d24a11a7-eab6-4b1f-825c-b7e90b489ee7
+
+	column hse_category
+		dataType: string
+		isKey
+		lineageTag: 30a5919b-a20f-443b-aff2-2ad8ceb37add
+		sourceColumn: hse_category
+
+	partition dim_hse_category = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_hse_category"]}[Data], R = Table.SelectColumns(T,{"hse_category"}) in R
+

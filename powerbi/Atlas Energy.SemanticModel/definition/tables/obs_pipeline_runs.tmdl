@@ -1,0 +1,30 @@
+table obs_pipeline_runs
+
+	column dag_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dag_id
+
+	column task_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: task_id
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column start_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: start_ts
+
+	column rows_out
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rows_out
+
+	partition obs_pipeline_runs = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="obs",Item="pipeline_runs"]}[Data], R = Table.SelectColumns(T,{"dag_id","task_id","status","start_ts","rows_out"}) in R

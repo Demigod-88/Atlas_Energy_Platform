@@ -72,10 +72,11 @@ select
                         w.actual_first_rate_date - w.planned_first_rate_date
                     )::numeric
                     * coalesce(w.planned_initial_rate, 0)
-                    * coalesce(
-                        b.brent_usd_per_bbl - f.realisation_diff_usd_bbl, 0
-                    )
-                    * case when w.rate_unit = 'Sm3/d' then 6.28981 else 1 end
+                    * case
+                        when w.well_type = 'OP'
+                            then 6.28981 * coalesce(b.brent_usd_per_bbl - f.realisation_diff_usd_bbl, 0)
+                        else 0.0353147 * 4.0
+                    end
                 )
         else 0
     end as cost_of_delay_usd

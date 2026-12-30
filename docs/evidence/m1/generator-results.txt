@@ -1,0 +1,6 @@
+M1 generator and repository test verification
+Date: 2026-12-28
+Command: python -m pytest -q
+Result: 89 passed, 1 warning, 95.01 seconds.
+Warning: upstream AnyIO/Pytest deprecation warning for CallSpec2 alias.
+The suite includes generator and streaming tests. Historical generator-only run in BUILD_LOG Session 4: 83 passed.

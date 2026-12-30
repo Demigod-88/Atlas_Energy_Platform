@@ -1,0 +1,25 @@
+table obs_incidents
+
+	column incident_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: incident_id
+
+	column title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: title
+
+	column time_to_detect_seconds
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: time_to_detect_seconds
+
+	column time_to_resolve_seconds
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: time_to_resolve_seconds
+
+	partition obs_incidents = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="obs",Item="incidents"]}[Data], R = Table.SelectColumns(T,{"incident_id","title","time_to_detect_seconds","time_to_resolve_seconds"}) in R

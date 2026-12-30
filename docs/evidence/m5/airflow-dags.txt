@@ -1,0 +1,7 @@
+﻿dag_id                 | fileloc                                           | owners  | is_paused | bundle_name | bundle_version
+=======================+===================================================+=========+===========+=============+===============
+atlas_bronze_to_silver | /opt/airflow/dags/atlas/atlas_bronze_to_silver.py | airflow | True      | dags-folder | None          
+atlas_observability    | /opt/airflow/dags/atlas/atlas_observability.py    | airflow | False     | dags-folder | None          
+atlas_silver_to_gold   | /opt/airflow/dags/atlas/atlas_silver_to_gold.py   | airflow | True      | dags-folder | None          
+platform_check         | /opt/airflow/dags/platform_check.py               | airflow | True      | dags-folder | None          
+                                                                                                                               

@@ -1,0 +1,6 @@
+well_id,field_id,campaign_id,sequence_in_campaign,well_name,well_type,completion_design,zone_count,target_depth_m,planned_first_rate_date,planned_initial_rate,rate_unit,status,actual_first_rate_date
+W0001,JA,C01,1,JA-001,WI,I2Z,2,3670,2015-06-23,6160,water_inj_sm3_d,delivered,2015-06-29
+W0002,JA,C01,2,JA-002,OP,P1Z,1,4160,2015-07-11,1070,oil_sm3_d,delivered,2015-06-02
+W0003,JA,C01,3,JA-003,OP,P2Z,2,4130,2015-08-22,2710,oil_sm3_d,delivered,2015-06-26
+W0004,JA,C01,4,JA-004,WI,I3Z,3,3640,2015-10-24,4300,water_inj_sm3_d,delivered,2015-08-06
+W0005,JA,C01,5,JA-005,OP,P1Z,1,4180,2015-11-11,2920,oil_sm3_d,delivered,2015-11-15

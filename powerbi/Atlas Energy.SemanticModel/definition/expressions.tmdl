@@ -1,0 +1,12 @@
+/// Postgres host:port for the Atlas warehouse
+expression PgServer = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a2644f50-1f37-4cb8-b460-f0be62fde62a
+
+	annotation PBI_ResultType = Text
+
+/// Atlas database (schema gold is read)
+expression PgDatabase = "atlas" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ca47ee38-9fe7-40dd-a24f-40f64ac30235
+
+	annotation PBI_ResultType = Text
+

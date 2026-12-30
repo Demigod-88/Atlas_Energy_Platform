@@ -1,0 +1,84 @@
+/// Grain: well x day x activity.
+table fact_daily_operations
+	lineageTag: ae0c155f-834b-4202-8b03-b60daac4cdd7
+
+	column report_id
+		dataType: string
+		isHidden
+		lineageTag: ba062f87-945c-4282-bec3-14f032022ca7
+		summarizeBy: none
+		sourceColumn: report_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column well_id
+		dataType: string
+		isHidden
+		lineageTag: 8865815f-e476-42e2-9f55-61ea987a6ea5
+		summarizeBy: none
+		sourceColumn: well_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: cafb1291-c71c-462c-8207-a65ed2d39643
+		summarizeBy: none
+		sourceColumn: report_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase_code
+		dataType: string
+		isHidden
+		lineageTag: 946533c1-a463-44ff-837f-b2a85bf15a38
+		summarizeBy: none
+		sourceColumn: phase_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_type
+		dataType: string
+		lineageTag: e30db471-eb08-4b29-9d3a-c020e82b624a
+		summarizeBy: none
+		sourceColumn: report_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column activity_code
+		dataType: string
+		lineageTag: 90b9883b-6f98-4142-8fd6-f6d4ea21a777
+		summarizeBy: none
+		sourceColumn: activity_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column activity_state
+		dataType: string
+		lineageTag: c2f80ab0-080f-4c58-916d-2236a002a5d0
+		summarizeBy: none
+		sourceColumn: activity_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column activity_hours
+		dataType: decimal
+		lineageTag: 8c749280-b9fb-4942-a9b0-06febc88d422
+		summarizeBy: sum
+		sourceColumn: activity_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column depth_md_m
+		dataType: decimal
+		lineageTag: df154943-30a7-4aca-9258-5c1b581eed5c
+		summarizeBy: sum
+		sourceColumn: depth_md_m
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_daily_operations = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_daily_operations"]}[Data], R = Table.SelectColumns(T,{"report_id","well_id","report_date","phase_code","report_type","activity_code","activity_state","activity_hours","depth_md_m"}) in R
+

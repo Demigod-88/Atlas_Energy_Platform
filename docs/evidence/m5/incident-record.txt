@@ -1,0 +1,22 @@
+﻿---
+('debezium:atlas-wellops-cmms', datetime.datetime(2026, 12, 28, 19, 33, 28, 975356, tzinfo=datetime.timezone.utc), 60, 0, 'healthy', datetime.datetime(2026, 12, 28, 19, 33, 28, 975356, tzinfo=datetime.timezone.utc))
+('wellops_daily_report:Jubilee Alpha', datetime.datetime(2022, 5, 11, 23, 59, 59, 999999, tzinfo=datetime.timezone.utc), 86400, 0, 'healthy', datetime.datetime(2026, 12, 28, 19, 33, 28, 975356, tzinfo=datetime.timezone.utc))
+('wellops_daily_report:Manta Deep', datetime.datetime(2021, 12, 23, 23, 59, 59, 999999, tzinfo=datetime.timezone.utc), 86400, 0, 'healthy', datetime.datetime(2026, 12, 28, 19, 33, 28, 975356, tzinfo=datetime.timezone.utc))
+('wellops_daily_report:Orion West', datetime.datetime(2024, 6, 2, 23, 59, 59, 999999, tzinfo=datetime.timezone.utc), 86400, 0, 'healthy', datetime.datetime(2026, 12, 28, 19, 33, 28, 975356, tzinfo=datetime.timezone.utc))
+---
+('INCIDENT_001', 'Simulated silent Orion West daily-report feed', datetime.datetime(2026, 12, 28, 19, 31, 26, 270485, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 33, 26, 270485, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 33, 32, 258501, tzinfo=datetime.timezone.utc), 120, 126, 'docs/runbooks/INCIDENT_001.md')
+---
+('data_freshness', 'Orion West', 'critical', {'source': 'wellops_daily_report:Orion West', 'lag_seconds': 259200, 'test_injection': True, 'expected_interval_seconds': 86400}, datetime.datetime(2026, 12, 28, 19, 33, 26, 270485, tzinfo=datetime.timezone.utc))
+---
+('atlas_observability', 'reconciliation', 'success', datetime.datetime(2026, 12, 28, 19, 33, 31, 579224, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 33, 31, 792150, tzinfo=datetime.timezone.utc))
+('atlas_observability', 'freshness', 'success', datetime.datetime(2026, 12, 28, 19, 33, 28, 904792, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 33, 31, 125844, tzinfo=datetime.timezone.utc))
+('atlas_observability', 'freshness', 'success', datetime.datetime(2026, 12, 28, 19, 33, 26, 200185, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 33, 28, 447858, tzinfo=datetime.timezone.utc))
+('atlas_observability', '__dag__', 'success', datetime.datetime(2026, 12, 28, 19, 32, 23, 658725, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 32, 26, 418367, tzinfo=datetime.timezone.utc))
+('atlas_observability', 'reconciliation', 'success', datetime.datetime(2026, 12, 28, 19, 32, 25, 615136, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 32, 25, 747428, tzinfo=datetime.timezone.utc))
+('atlas_observability', 'freshness', 'success', datetime.datetime(2026, 12, 28, 19, 32, 24, 545887, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 19, 32, 24, 672993, tzinfo=datetime.timezone.utc))
+---
+('daily_report_to_gold_row_count', '0', '0', 'pass')
+('phase_execution_to_gold_row_count', '0', '0', 'pass')
+('closed_wce_equals_final_actual', '0', '0', 'pass')
+('cost_variance_identity', '0', '0', 'pass')
+('phase_execution_vs_daily_operations', '0', '0', 'pass')

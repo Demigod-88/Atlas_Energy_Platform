@@ -1,0 +1,6 @@
+﻿/de-platform-airflow-api-server-1 running healthy
+/de-platform-airflow-scheduler-1 running healthy
+/de-platform-airflow-dag-processor-1 running healthy
+/de-platform-kafka-1 running healthy
+/de-platform-kafka-connect-1 running healthy
+/de-platform-spark-1 running 

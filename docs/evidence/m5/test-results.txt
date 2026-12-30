@@ -1,0 +1,9 @@
+﻿M5 verification
+Ruff: passed for scripts/atlas_observability.py, scripts/airflow_callbacks.py, and all Atlas DAG files.
+Python compileall: passed for changed scripts and DAG files.
+Pytest: 89 passed, 1 upstream AnyIO/Pytest deprecation warning.
+Airflow: atlas_observability parsed with no import errors, is unpaused on a five-minute schedule, and scheduled plus manual DAG runs succeeded.
+Kafka: all eight Atlas topics are present.
+Debezium: atlas-wellops-cmms connector and task 0 are RUNNING.
+Reconciliation: 5 of 5 checks passed.
+INCIDENT_001: the monitor detected a three-day stale Orion West watermark; the test watermark was cleared and the source rows were not modified.

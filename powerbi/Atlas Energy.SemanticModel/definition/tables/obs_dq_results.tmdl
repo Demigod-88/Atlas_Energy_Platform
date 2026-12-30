@@ -1,0 +1,30 @@
+table obs_dq_results
+
+	column dataset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dataset
+
+	column layer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: layer
+
+	column check_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column checked_at
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: checked_at
+
+	partition obs_dq_results = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="obs",Item="dq_results"]}[Data], R = Table.SelectColumns(T,{"dataset","layer","check_name","status","checked_at"}) in R

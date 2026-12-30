@@ -42,12 +42,9 @@ one-second reversals. Use `--dry-run` to inspect envelopes without Kafka writes.
 
 ## Run Spark jobs
 
-Copy the project streaming package into the idle Spark container, then submit each
-job separately so the shared 2 GB container stays within its memory limit:
+The streaming package is mounted into the Spark container by the platform compose file. Submit each\njob separately so the shared 2 GB container stays within its memory limit:
 
 ```powershell
-docker cp .\streaming de-platform-spark-1:/opt/projects/Atlas_Energy_Platform_streaming
-
 docker exec de-platform-spark-1 /opt/spark/bin/spark-submit `
   --conf spark.jars.ivy=/tmp/ivy `
   --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1,org.postgresql:postgresql:42.7.8 `

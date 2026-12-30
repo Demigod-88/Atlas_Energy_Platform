@@ -1,0 +1,52 @@
+/// Atlas Energy Platform - semantic model over Postgres atlas.gold (Import). Star schema: dimensions filter facts; see model README for relationship map.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GH
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table dim_date
+ref table dim_field
+ref table dim_campaign
+ref table dim_well
+ref table dim_drillship
+ref table dim_drillship_rate
+ref table dim_phase
+ref table dim_well_type
+ref table dim_completion_design
+ref table dim_cost_category
+ref table dim_npt_cause
+ref table dim_hse_category
+ref table dim_event_type
+ref table dim_equipment
+ref table dim_fault_code
+ref table fact_phase_performance
+ref table fact_phase_cost_line
+ref table fact_wce_snapshot
+ref table fact_well_delivery
+ref table fact_daily_operations
+ref table fact_npt_event
+ref table fact_injectivity_test
+ref table fact_well_rate_daily
+ref table fact_integrity_inspection
+ref table fact_rig_engine_health
+ref table fact_work_order
+ref table fact_hse_incident
+ref table fact_field_opex
+ref table fact_commodity_price_daily
+ref table fact_well_event
+ref table _Measures
+
+ref cultureInfo en-US
+ref table obs_freshness
+ref table obs_dq_results
+ref table obs_pipeline_runs
+ref table obs_incidents

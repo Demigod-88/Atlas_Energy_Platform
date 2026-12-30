@@ -1,0 +1,36 @@
+table dim_phase
+	lineageTag: 19087ee5-07f8-46ba-bc07-a33f752d2df3
+
+	column phase_code
+		dataType: string
+		isKey
+		lineageTag: 622cb0d1-547b-42d2-81c3-95166b595959
+		sourceColumn: phase_code
+		sortByColumn: sequence_no
+
+	column phase_name
+		dataType: string
+		lineageTag: 1a1dd46f-4068-4807-96de-b114014e1251
+		sourceColumn: phase_name
+		sortByColumn: sequence_no
+
+	column category
+		dataType: string
+		lineageTag: 65a1f22a-3094-461d-a2a0-0730fb37f6b1
+		sourceColumn: category
+
+	column sequence_no
+		dataType: int64
+		lineageTag: 05f9688b-abbe-40c5-bcb6-a5420631a8af
+		summarizeBy: none
+		sourceColumn: sequence_no
+
+	column applies_to_types
+		dataType: string
+		lineageTag: 1f9c1670-4be9-43a1-a570-7d1296c37d3f
+		sourceColumn: applies_to_types
+
+	partition dim_phase = m
+		mode: import
+		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_phase"]}[Data], R = Table.SelectColumns(T,{"phase_code","phase_name","category","sequence_no","applies_to_types"}) in R
+

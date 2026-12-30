@@ -1,0 +1,17 @@
+﻿{
+    "name":  "atlas-wellops-cmms",
+    "connector":  {
+                      "state":  "RUNNING",
+                      "worker_id":  "172.23.0.5:8083",
+                      "version":  "3.5.2.Final"
+                  },
+    "tasks":  [
+                  {
+                      "id":  0,
+                      "state":  "RUNNING",
+                      "worker_id":  "172.23.0.5:8083",
+                      "version":  "3.5.2.Final"
+                  }
+              ],
+    "type":  "source"
+}
