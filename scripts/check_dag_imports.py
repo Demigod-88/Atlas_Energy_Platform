@@ -10,6 +10,13 @@ DAGS_DIR = Path(__file__).resolve().parents[1] / "dags"
 
 
 def main() -> int:
+    try:
+        importlib.import_module("airflow")
+    except ImportError:
+        print("Airflow is not installed in this environment; skipping DAG import check.")
+        print("DAGs are exercised in the platform Airflow container.")
+        return 0
+
     if not DAGS_DIR.is_dir():
         print("No dags/ directory found; nothing to check.")
         return 0
