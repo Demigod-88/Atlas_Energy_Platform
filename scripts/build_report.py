@@ -1,7 +1,11 @@
 """Generate the Atlas Power BI report (PBIR): logo, glass backgrounds, pages, obs tables.
 Run with Power BI Desktop CLOSED."""
-import json, shutil, tempfile, time
+import json
+import shutil
+import tempfile
+import time
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 PBI = Path(__file__).resolve().parents[1] / "powerbi"

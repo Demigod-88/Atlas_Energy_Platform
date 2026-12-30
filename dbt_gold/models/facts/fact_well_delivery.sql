@@ -74,7 +74,11 @@ select
                     * coalesce(w.planned_initial_rate, 0)
                     * case
                         when w.well_type = 'OP'
-                            then 6.28981 * coalesce(b.brent_usd_per_bbl - f.realisation_diff_usd_bbl, 0)
+                            then 6.28981 * coalesce(
+                                b.brent_usd_per_bbl
+                                - f.realisation_diff_usd_bbl,
+                                0
+                            )
                         else 0.0353147 * 4.0
                     end
                 )
