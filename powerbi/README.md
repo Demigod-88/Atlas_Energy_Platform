@@ -5,6 +5,7 @@
 | `Atlas Energy.pbip` | Source of truth: open this in Power BI Desktop |
 | `Atlas Energy.SemanticModel/` | Model definition in TMDL |
 | `Atlas Energy.Report/` | Report definition |
+| `exports/Atlas_Energy_Report.pdf` | PDF export of all 13 pages |
 | `Atlas Energy.pbix` | Legacy snapshot, not kept current |
 
 ## Semantic model

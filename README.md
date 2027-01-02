@@ -13,6 +13,7 @@
 
 ![Executive Portfolio page](docs/images/executive-portfolio.png)
 
+**[View the full report (PDF)](powerbi/exports/Atlas_Energy_Report.pdf)** · [Architecture](docs/ARCHITECTURE.md) · [Business requirements](docs/BRD.md) · [Data dictionary](docs/DATA_DICTIONARY.md)
 
 ## The problem
 

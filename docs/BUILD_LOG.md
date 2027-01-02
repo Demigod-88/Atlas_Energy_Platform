@@ -240,3 +240,4 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 **Broke / fixed:** Actual cost was not filtered by drillship, so "Cost variance by drillship" showed identical bars and the Campaign Detail well table repeated wells under every rig.
 
 **Next:** Reopen the PBIP, refresh, check Rig Performance and Campaign Detail, then re-export the PDF and commit it.
+**Follow-up:** PDF re-exported after the fix (Rig Performance checked) and README links restored.
