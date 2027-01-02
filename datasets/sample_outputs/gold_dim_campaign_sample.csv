@@ -1,0 +1,11 @@
+﻿campaign_id,campaign_name,field_id,planned_start_date,planned_end_date,planned_well_count,status
+C01,Jubilee Alpha Campaign 1,JA,2015-03-01,2016-06-20,12,complete
+C02,Orion West Campaign 1,OW,2015-09-01,2016-12-06,10,complete
+C03,Jubilee Alpha Campaign 2,JA,2016-02-01,2017-05-03,11,complete
+C04,Manta Deep Campaign 1,MD,2017-02-01,2018-09-05,11,complete
+C05,Manta Deep Campaign 2,MD,2017-06-01,2018-12-25,11,complete
+C06,Jubilee Alpha Campaign 3,JA,2017-09-01,2018-11-29,11,complete
+C07,Orion West Campaign 2,OW,2018-02-01,2019-05-18,10,complete
+C08,Orion West Campaign 3,OW,2019-03-01,2020-06-04,10,complete
+C09,Manta Deep Campaign 3,MD,2019-08-01,2021-01-30,11,complete
+C10,Jubilee Alpha Campaign 4,JA,2019-10-01,2020-12-14,11,complete

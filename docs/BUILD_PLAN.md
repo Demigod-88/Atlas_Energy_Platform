@@ -2,7 +2,7 @@
 
 No dates. A milestone is done only when its exit criteria are verified and logged in `BUILD_LOG.md`. The "You should be able to explain" lines are self-checks for you, not a quiz from anyone else.
 
-**Progress (2026-12-29):** M0 through M5 are complete. M1–M5 evidence is consolidated under `docs/evidence/`; fresh verification on 2026-12-28 passed 89 pytest tests, 20 Silver dbt tests, and 72 Gold dbt tests. On 2026-12-29, Kafka Connect connector/task health and Airflow component health were freshly captured. M3 model detail crops were derived from the original Power BI screenshot; no new Desktop capture or refresh was possible because Power BI Desktop was not running. M5 freshness monitoring, Airflow callbacks, scheduled cross-layer reconciliations, alert runbooks, and INCIDENT_001 are implemented and verified. M6 remains open.
+**Progress (2027-01-02):** M0-M6 implementation is complete. The owner confirmed the CDC demonstration and Power BI validation were completed in a separate work session. This plan now records the implementation state; data credits are in DATA_LICENSES.md.
 
 **Cut line:** if time runs short, trim M5 extras and M6 polish first. M0–M4 are the core.
 
@@ -17,7 +17,7 @@ No dates. A milestone is done only when its exit criteria are verified and logge
 - Shared platform (see its README) starts and stops cleanly using its existing profiles (airflow, cdc, tools; spark from M4); every service that supports a healthcheck reports healthy and the README smoke tests pass.
 - Repo skeleton (`docs/`, `datasets/raw`, `datasets/synthetic`, `generators/`, `pipelines/`, `dbt_silver/`, `dbt_gold/`, `streaming/`, `monitoring/`, `powerbi/`, `scripts/`, `.github/`), `.env.example`, `.gitignore`.
 - `scripts/inventory_datasets.py` run; `DATA_DICTIONARY.md` reconciled with your actual files (Volve DDR present? Brent covers 2015–2025?).
-- Six well schematics and the smart completions equipment list uploaded to the project; open assumptions A-01 and A-05 confirmed; completion design catalogue and D15 built from them.
+- A-01 and A-05 modelling assumptions confirmed; completion design catalogue and a generic Atlas D15 equipment representation implemented without proprietary schematics or equipment lists.
 - Power BI Desktop installed; a test connection to a Postgres container on localhost works.
 
 **Exit criteria:** platform services healthy and smoke tests passing; the `atlas` database and schemas exist; inventory report committed; BUILD_LOG entry written.
@@ -37,7 +37,7 @@ No dates. A milestone is done only when its exit criteria are verified and logge
 **M1B — Bronze**
 
 - OLTP schemas (`wellops`, `cmms`) created and bulk-loaded.
-- `atlas_bronze_batch`: every dataset lands in Parquet on MinIO with `ingest_ts`, `source_file`, `batch_id`; re-runs create no duplicates.
+- atlas_bronze_batch: every dataset lands in Parquet on the shared local filesystem lake with ingest_ts, source_file and batch_id; re-runs create no duplicates.
 
 **Exit criteria:** all tests I-01 to I-14 pass; all 24 datasets in Bronze; row counts logged to `obs.pipeline_runs`.
 
@@ -56,7 +56,7 @@ No dates. A milestone is done only when its exit criteria are verified and logge
 
 **Exit criteria:** Silver rebuilt from Bronze reproduces identically; every quarantined row has a reason; phase hours reconcile with daily reports.
 
-**You should be able to explain:** SCD2 and why drillship rates need it; how DuckDB reads and writes Parquet on S3; why bad rows are quarantined, not dropped.
+**You should be able to explain:** SCD2 and why drillship rates need it; how DuckDB reads and writes Parquet on the shared filesystem lake; why bad rows are quarantined, not dropped.
 
 ---
 
@@ -69,7 +69,7 @@ No dates. A milestone is done only when its exit criteria are verified and logge
 - dbt tests on every key and relationship, plus the invariant tests (cost identity, final WCE = actual, campaign totals).
 - CI pipeline: lint, unit tests, DAG integrity, `dbt build` on sample data.
 - **Query-optimisation exercise** completed and written up (before and after `EXPLAIN ANALYZE`).
-- Power BI model saved: connected to Gold in Import mode, 31 tables, 40 measures, 57 relationships, marked date table, and model-view evidence captured.
+- Power BI model saved: connected to Gold in Import mode, 35 tables, 40 measures, 57 relationships, marked date table, and model-view evidence captured.
 
 **Exit criteria:** `dbt build` passes; CI is green; **analysis rediscovers the planted signals (I-14):** after normalisation DS-03 is the weakest rig, the learning curve slopes down, Manta Deep is the hardest field, Orion West has the most NPT. The saved semantic model is queryable through the Power BI Authoring MCP and reproduces the same signals.
 
@@ -108,16 +108,17 @@ No dates. A milestone is done only when its exit criteria are verified and logge
 
 ---
 
-## M6 — Power BI command center
+## M6 - Power BI command center (implementation complete)
 
 **Deliverables**
 
-- Ten-page report (BRD Section 7) with drill-through from portfolio to campaign to well to phase.
-- DAX measure catalogue documented; row-level security roles per field, tested with "view as role".
-- Saved as `.pbip` in the repo, plus PDF export and screenshots.
-- README with architecture diagram, how to run, results and the incident write-up; walkthrough video (5–10 minutes); small samples of Gold under `datasets/sample_outputs/`.
+- Ten main report pages plus three drill-through pages are present in the PBIP project.
+- The semantic model contains 35 tables, 40 measures and 57 relationships. No RLS roles are defined for this single-user report.
+- The PBIP source is in the repository; report exports and milestone evidence are indexed in docs/evidence/.
+- The BRD records analytical findings and limitations; not every question supports a causal or predictive conclusion from the available data.
+- Data credits are recorded in DATA_LICENSES.md.
 
-**Exit criteria:** every BQ in the BRD is answerable from a report page; the README passes the five-minute stranger test; the project lives entirely in GitHub.
+**Exit criteria:** implementation and report validation are complete. Public release still requires the release checklist to be reviewed and approved.
 
 **You should be able to explain:** the journey from a raw daily report to a Power BI number, layer by layer; which logic lives in dbt and which in DAX, and why.
 

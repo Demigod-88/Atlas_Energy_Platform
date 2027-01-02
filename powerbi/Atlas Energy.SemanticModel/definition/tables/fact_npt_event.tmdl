@@ -47,6 +47,8 @@ table fact_npt_event
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column start_ts_utc
 		dataType: dateTime
 		lineageTag: 6f84b413-ef28-4bd5-9177-8b466fa23e52
@@ -64,12 +66,14 @@ table fact_npt_event
 		annotation SummarizationSetBy = Automatic
 
 	column hours
-		dataType: decimal
+		dataType: double
 		lineageTag: 03a0f193-6572-41d9-9045-30fe707a5d78
 		summarizeBy: sum
 		sourceColumn: hours
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column cause_category
 		dataType: string
@@ -98,14 +102,16 @@ table fact_npt_event
 		annotation SummarizationSetBy = Automatic
 
 	column estimated_cost_impact_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 389910be-e0ad-45aa-876d-3d43b4b8b045
 		summarizeBy: sum
 		sourceColumn: estimated_cost_impact_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fact_npt_event = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_npt_event"]}[Data], R = Table.SelectColumns(T,{"npt_id","well_id","phase_code","drillship_id","event_date","start_ts_utc","end_ts_utc","hours","cause_category","equipment_id","linked_npt_id","estimated_cost_impact_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_npt_event"]}[Data], R = Table.SelectColumns(T,{"npt_id","well_id","phase_code","drillship_id","event_date","start_ts_utc","end_ts_utc","hours","cause_category","equipment_id","linked_npt_id","estimated_cost_impact_usd"}) in R
 

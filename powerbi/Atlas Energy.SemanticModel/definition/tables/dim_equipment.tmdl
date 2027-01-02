@@ -61,6 +61,8 @@ table dim_equipment
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column valid_to
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -69,6 +71,8 @@ table dim_equipment
 		sourceColumn: valid_to
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column unit_cycles
 		dataType: int64
@@ -96,5 +100,5 @@ table dim_equipment
 
 	partition dim_equipment = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T0 = S{[Schema="gold",Item="dim_equipment"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"equipment_id","drillship_id","equipment_type","source_unit","source_subset","run_no","valid_from","valid_to","unit_cycles","cycles_used","ends_in_failure"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T0 = S{[Schema="gold",Item="dim_equipment"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"equipment_id","drillship_id","equipment_type","source_unit","source_subset","run_no","valid_from","valid_to","unit_cycles","cycles_used","ends_in_failure"}) in R
 

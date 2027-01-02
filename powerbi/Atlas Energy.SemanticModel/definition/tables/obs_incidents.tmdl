@@ -1,25 +1,43 @@
 table obs_incidents
+	lineageTag: 6fde324e-5e18-463c-8043-3b053f2e0ba8
 
 	column incident_id
 		dataType: string
+		lineageTag: 17263058-ee4a-452e-9b11-193d3d21fccd
 		summarizeBy: none
 		sourceColumn: incident_id
 
 	column title
 		dataType: string
+		lineageTag: d3657aa8-8048-42be-a274-97ec270f4707
 		summarizeBy: none
 		sourceColumn: title
 
 	column time_to_detect_seconds
 		dataType: int64
+		lineageTag: f39bf731-341e-499c-a1b1-e12174cd72ad
 		summarizeBy: none
 		sourceColumn: time_to_detect_seconds
 
 	column time_to_resolve_seconds
 		dataType: int64
+		lineageTag: 563added-1bf5-47d5-8e88-0074df503c29
 		summarizeBy: none
 		sourceColumn: time_to_resolve_seconds
 
+	column cause
+		dataType: string
+		lineageTag: cba245de-5784-42ef-878c-1ee67a525368
+		summarizeBy: none
+		sourceColumn: cause
+
+	column remediation
+		dataType: string
+		lineageTag: 64ef7f4c-ef6c-4c44-a334-1c3736f91b06
+		summarizeBy: none
+		sourceColumn: remediation
+
 	partition obs_incidents = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="obs",Item="incidents"]}[Data], R = Table.SelectColumns(T,{"incident_id","title","time_to_detect_seconds","time_to_resolve_seconds"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="obs",Item="incidents"]}[Data], R = Table.SelectColumns(T,{"incident_id","title","time_to_detect_seconds","time_to_resolve_seconds","cause","remediation"}) in R
+

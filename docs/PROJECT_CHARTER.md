@@ -54,7 +54,7 @@ OP = oil producer, GP = gas producer, WI = water injector, GI = gas injector. To
 | O4 | Compare rigs, campaigns and fields fairly | Rig and campaign performance rollups normalised for well type and field |
 | O5 | Detect trouble as it happens | Live campaign tracker alerts and well/rig-engine streaming alerts |
 | O6 | Make data trust visible and prove incident handling | `obs` schema populated; INCIDENT_001 caught by the freshness monitor and written up |
-| O7 | Deliver a Power BI executive command center | Ten-page report over a Postgres star schema, with row-level security by field |
+| O7 | Deliver a Power BI executive command center | Ten main report pages and three drill-through pages over a Postgres star schema; no RLS roles in the single-user portfolio report |
 
 ## 5. Scope
 

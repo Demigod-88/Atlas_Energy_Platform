@@ -48,7 +48,7 @@ table _Measures
 		displayFolder: 2 Cost
 		lineageTag: ff3b5a4a-f73a-47a7-9fb0-3d0467c28dbd
 
-	measure 'Actual Cost' = SUM(fact_phase_performance[actual_cost_usd])
+	measure 'Actual Cost' = SUM(fact_phase_cost_line[actual_usd])
 		formatString: $#,0
 		displayFolder: 2 Cost
 		lineageTag: 3e4b92eb-b0cf-4b8b-995b-2c56bb9148d7

@@ -1,30 +1,37 @@
 table obs_pipeline_runs
+	lineageTag: 1525852d-d3d9-4596-b6cc-5b2ba4731e06
 
 	column dag_id
 		dataType: string
+		lineageTag: 082fc712-a07c-41ee-b11c-5e6f9fb43ec9
 		summarizeBy: none
 		sourceColumn: dag_id
 
 	column task_id
 		dataType: string
+		lineageTag: 0ff0af6f-f93e-4d3e-b48f-7fb06d27ecef
 		summarizeBy: none
 		sourceColumn: task_id
 
 	column status
 		dataType: string
+		lineageTag: 3da7dbf2-0322-4555-b24c-38d7ef6d088e
 		summarizeBy: none
 		sourceColumn: status
 
 	column start_ts
 		dataType: dateTime
+		lineageTag: f4b200be-ebc3-4829-873f-58f996e7b953
 		summarizeBy: none
 		sourceColumn: start_ts
 
 	column rows_out
 		dataType: int64
+		lineageTag: a3c52c30-e1fd-47d9-acfc-7de77384eca1
 		summarizeBy: none
 		sourceColumn: rows_out
 
 	partition obs_pipeline_runs = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="obs",Item="pipeline_runs"]}[Data], R = Table.SelectColumns(T,{"dag_id","task_id","status","start_ts","rows_out"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="obs",Item="pipeline_runs"]}[Data], R = Table.SelectColumns(T,{"dag_id","task_id","status","start_ts","rows_out"}) in R
+

@@ -25,7 +25,12 @@ def build_rates(cfg=None, plan_tables=None, execution_tables=None, raw_dir=RAW_D
     source["DATEPRD"] = pd.to_datetime(source["DATEPRD"]).dt.date
     source = source.sort_values("DATEPRD")
     source_op = source[source["WELL_TYPE"].astype(str).str.upper().eq("OP")]
-    source_wi = source[source["WELL_TYPE"].astype(str).str.upper().eq("WI")]
+    source_wi_all = source[source["WELL_TYPE"].astype(str).str.upper().eq("WI")]
+    # A few Volve WI-labelled rows have no positive injection volume. Do not
+    # use those as injector templates: their oil/gas fields are not injection.
+    source_wi = source_wi_all.groupby("WELL_BORE_CODE", group_keys=False).filter(
+        lambda g: pd.to_numeric(g["BORE_WI_VOL"], errors="coerce").gt(0).any()
+    )
     groups = {"producer": [g.sort_values("DATEPRD") for _, g in source_op.groupby("WELL_BORE_CODE")],
               "injector": [g.sort_values("DATEPRD") for _, g in source_wi.groupby("WELL_BORE_CODE")]}
     groups = {k: sorted(v, key=lambda g: str(g["WELL_BORE_CODE"].iloc[0])) for k, v in groups.items()}
@@ -68,9 +73,15 @@ def build_rates(cfg=None, plan_tables=None, execution_tables=None, raw_dir=RAW_D
                 day = src[0] + timedelta(days=shift)
                 if day < atlas_first or day > window_end:
                     continue
+                if well["well_type"] == "OP":
+                    oil, gas, water, injection_water = (
+                        scaled(src[1]), scaled(src[2]), scaled(src[3]), 0.0
+                    )
+                else:  # WI: only the injection stream is a valid production measure.
+                    oil, gas, water, injection_water = 0.0, 0.0, 0.0, scaled(src[4]) or 0.0
                 rows.append({"well_id": well["well_id"], "rate_date": day,
-                             "oil_sm3": scaled(src[1]), "gas_sm3": scaled(src[2]),
-                             "water_sm3": scaled(src[3]), "injection_water_sm3": scaled(src[4]),
+                             "oil_sm3": oil, "gas_sm3": gas,
+                             "water_sm3": water, "injection_water_sm3": injection_water,
                              "injection_gas_sm3": 0.0, "on_stream_hours": min(24.0, raw_number(src[5]) or 0.0),
                              "avg_whp": raw_number(src[6]), "avg_wht": raw_number(src[7]),
                              "avg_choke_size": raw_number(src[8]), "data_origin": "real"})

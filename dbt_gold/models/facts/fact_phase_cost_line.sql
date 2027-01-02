@@ -42,12 +42,21 @@ spend as (
 v as (
     select *
     from {{ ref('src_stg_cost_variance_decomposition') }}
+),
+
+rig as (
+    select
+        well_id,
+        phase_code,
+        drillship_id
+    from {{ ref('fact_phase_performance') }}
 )
 
 select
     a.well_id,
     a.phase_code,
     a.cost_category,
+    r.drillship_id,
     a.afe_amount_usd,
     w.wce_amount_usd as wce_latest_usd,
     v.actual_minus_afe_usd,
@@ -76,3 +85,8 @@ left join
         a.well_id = v.well_id
         and a.phase_code = v.phase_code
         and a.cost_category = v.cost_category
+left join
+    rig as r
+    on
+        a.well_id = r.well_id
+        and a.phase_code = r.phase_code

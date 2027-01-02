@@ -12,43 +12,72 @@ table fact_well_rate_daily
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: ed1a1552-1fc7-42da-8133-92d94dfe6288
+		summarizeBy: none
 		sourceColumn: rate_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
 	column oil_sm3
-		dataType: decimal
+		dataType: double
 		lineageTag: be5bfa8f-0503-4ba3-abe1-caeac09c2172
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: oil_sm3
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column gas_sm3
-		dataType: decimal
+		dataType: double
 		lineageTag: 8b31c97b-db87-4790-af83-58faa2faffdc
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: gas_sm3
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column water_sm3
-		dataType: decimal
+		dataType: double
 		lineageTag: 97b689e6-3696-4b79-8b76-896c70cf58b0
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: water_sm3
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column injection_water_sm3
-		dataType: decimal
+		dataType: double
 		lineageTag: c7331d90-751c-4b55-b9c7-16ca4de4cb84
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: injection_water_sm3
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column injection_gas_sm3
-		dataType: decimal
+		dataType: double
 		lineageTag: c7b55308-65cd-42de-8694-36e440d040f6
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: injection_gas_sm3
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column on_stream_hours
-		dataType: decimal
+		dataType: double
 		lineageTag: 29e0dcb9-c5ea-44f0-8c11-df45a45c6cec
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: on_stream_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column data_origin
 		dataType: string
@@ -56,18 +85,26 @@ table fact_well_rate_daily
 		sourceColumn: data_origin
 
 	column boe
-		dataType: decimal
+		dataType: double
 		lineageTag: 2bc16c78-a7c7-4f9f-9950-eacb3e764650
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: boe
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column estimated_revenue_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: f4584310-75f1-4c99-9865-de8692b4795f
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: estimated_revenue_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition fact_well_rate_daily = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_well_rate_daily"]}[Data], R = Table.SelectColumns(T,{"well_id","rate_date","oil_sm3","gas_sm3","water_sm3","injection_water_sm3","injection_gas_sm3","on_stream_hours","data_origin","boe","estimated_revenue_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_well_rate_daily"]}[Data], R = Table.SelectColumns(T,{"well_id","rate_date","oil_sm3","gas_sm3","water_sm3","injection_water_sm3","injection_gas_sm3","on_stream_hours","data_origin","boe","estimated_revenue_usd"}) in R
 

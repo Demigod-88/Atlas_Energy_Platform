@@ -18,7 +18,12 @@ table fact_rig_engine_health
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: a69da5e1-b66f-415d-85c0-686c8ac293ab
+		summarizeBy: none
 		sourceColumn: engine_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column run_no
 		dataType: int64
@@ -57,5 +62,5 @@ table fact_rig_engine_health
 
 	partition fact_rig_engine_health = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_rig_engine_health"]}[Data], R = Table.SelectColumns(T,{"equipment_id","drillship_id","engine_date","run_no","cycle","health_index","actual_rul_cycles","predicted_rul_cycles","alert_level"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_rig_engine_health"]}[Data], R = Table.SelectColumns(T,{"equipment_id","drillship_id","engine_date","run_no","cycle","health_index","actual_rul_cycles","predicted_rul_cycles","alert_level"}) in R
 

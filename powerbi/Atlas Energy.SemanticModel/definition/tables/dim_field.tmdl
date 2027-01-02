@@ -43,23 +43,29 @@ table dim_field
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column realisation_diff_usd_bbl
-		dataType: decimal
+		dataType: double
 		lineageTag: 3f4f99fc-2fb5-43c1-a860-c457e791b914
 		summarizeBy: sum
 		sourceColumn: realisation_diff_usd_bbl
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column spread_rate_usd_day
-		dataType: decimal
+		dataType: double
 		lineageTag: fccc469e-c44e-4f71-bcb7-8ca286c48ef3
 		summarizeBy: sum
 		sourceColumn: spread_rate_usd_day
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition dim_field = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_field"]}[Data], R = Table.SelectColumns(T,{"field_id","field_name","field_type","water_depth_m","first_oil_date","realisation_diff_usd_bbl","spread_rate_usd_day"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_field"]}[Data], R = Table.SelectColumns(T,{"field_id","field_name","field_type","water_depth_m","first_oil_date","realisation_diff_usd_bbl","spread_rate_usd_day"}) in R
 

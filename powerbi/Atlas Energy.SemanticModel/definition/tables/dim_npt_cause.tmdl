@@ -9,5 +9,5 @@ table dim_npt_cause
 
 	partition dim_npt_cause = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_npt_cause"]}[Data], R = Table.SelectColumns(T,{"cause_category"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_npt_cause"]}[Data], R = Table.SelectColumns(T,{"cause_category"}) in R
 

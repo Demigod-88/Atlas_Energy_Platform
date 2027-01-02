@@ -48,7 +48,7 @@
 
 **Atlas calendar.** History window 2015-01-01 to 2025-12-31 (confirmed: the Brent file covers 1987-05-20 to 2026-07-27). Re-dating rules:
 
-- **Volve (D16):** each source series is shifted to start at the fictional well's first-rate date and scaled to its planned initial rate.
+- **Volve (D16):** each valid source series is shifted to the fictional well's first-rate date and scaled to its planned initial rate. Oil producers use oil, gas, and produced-water streams. Water injectors use the injection-water stream only; WI-labelled source series without positive injection volume are excluded.
 - **3W (D18):** each source instance is shifted into the window; the shift is stored per instance. Only the 40 real WELL-* instances count as real; they are reused across Atlas wells and each reuse is recorded in `xwalk_well_source`.
 - **C-MAPSS (D20):** one cycle = one operating day, anchored at the engine's commissioning or overhaul date. Only `train_FD001` (100 run-to-failure units) is used; RUL = last cycle of the unit minus current cycle.
 - **Brent (D23):** original dates (so revenue uses real prices at the Atlas dates).
@@ -191,8 +191,9 @@ Working agreement (updated 2026-12-06): the user authorized the assistant to cre
 - D23: no zero or negative prices; coverage for the whole Atlas window.
 - Cross-layer: row counts reconcile Bronze → Silver (plus quarantine) → Gold.
 
-## 9. Pending
+## 9. Assumptions and limitations
 
-1. Upload the six well schematics and the smart completions equipment list to the Atlas project (they define D15 and the design catalogue).
-2. Confirm the two open assumptions, A-01 and A-05.
-3. Closed: Volve production and daily drilling reports are downloaded (D16, D09 vocabulary); Brent covers the window.
+- A-01 (injectivity testing): the synthetic universe applies injectivity tests to injector wells only. This is a modelling assumption for the portfolio dataset, not a claim about every operator's operating procedure.
+- A-05 (phase applicability): the Atlas simulation uses a common phase catalogue across well types, with applicability represented in the phase catalogue. This is a deliberate simplification of the fictional operating model.
+- D15 smart-completion equipment is a generic Atlas representation. It is not reconstructed from proprietary schematics or an employer equipment list.
+- Volve production and daily drilling report source material is used only for attributed public-data-derived rate series and vocabulary; Atlas operational identities, records and dates are synthetic.

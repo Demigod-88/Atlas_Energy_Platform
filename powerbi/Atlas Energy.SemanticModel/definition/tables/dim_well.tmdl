@@ -88,6 +88,8 @@ table dim_well
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column actual_first_rate_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -97,13 +99,17 @@ table dim_well
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column planned_initial_rate
-		dataType: decimal
+		dataType: double
 		lineageTag: 39a33b29-5614-4cdf-b726-697f7b29b1db
 		summarizeBy: sum
 		sourceColumn: planned_initial_rate
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column rate_unit
 		dataType: string
@@ -123,5 +129,5 @@ table dim_well
 
 	partition dim_well = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T0 = S{[Schema="gold",Item="dim_well"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"well_id","field_id","campaign_id","sequence_in_campaign","well_name","well_type","completion_design","zone_count","target_depth_m","planned_first_rate_date","actual_first_rate_date","planned_initial_rate","rate_unit","lifecycle_status"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T0 = S{[Schema="gold",Item="dim_well"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"well_id","field_id","campaign_id","sequence_in_campaign","well_name","well_type","completion_design","zone_count","target_depth_m","planned_first_rate_date","actual_first_rate_date","planned_initial_rate","rate_unit","lifecycle_status"}) in R
 

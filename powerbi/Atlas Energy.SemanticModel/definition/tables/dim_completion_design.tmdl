@@ -35,5 +35,5 @@ table dim_completion_design
 
 	partition dim_completion_design = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_completion_design"]}[Data], R = Table.SelectColumns(T,{"design_code","design_name","well_role","zone_count","tubing_type","design_description"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_completion_design"]}[Data], R = Table.SelectColumns(T,{"design_code","design_name","well_role","zone_count","tubing_type","design_description"}) in R
 

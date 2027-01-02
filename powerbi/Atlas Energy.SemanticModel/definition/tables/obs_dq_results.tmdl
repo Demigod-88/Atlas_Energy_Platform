@@ -1,30 +1,37 @@
 table obs_dq_results
+	lineageTag: c865ce36-6705-44d1-8b19-dd717732b633
 
 	column dataset
 		dataType: string
+		lineageTag: 1d8724e9-8619-4a19-89c8-19ac6eabbf36
 		summarizeBy: none
 		sourceColumn: dataset
 
 	column layer
 		dataType: string
+		lineageTag: 8817c8bd-beb7-41a2-a11b-784da9fccf63
 		summarizeBy: none
 		sourceColumn: layer
 
 	column check_name
 		dataType: string
+		lineageTag: d73429b9-ffb4-4230-aa2d-9f9cbada6f0c
 		summarizeBy: none
 		sourceColumn: check_name
 
 	column status
 		dataType: string
+		lineageTag: 1f815f75-74dd-405e-ad32-3634b07f46be
 		summarizeBy: none
 		sourceColumn: status
 
 	column checked_at
 		dataType: dateTime
+		lineageTag: 93d8d54b-84eb-497f-8d2c-1f78c641bbfc
 		summarizeBy: none
 		sourceColumn: checked_at
 
 	partition obs_dq_results = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="obs",Item="dq_results"]}[Data], R = Table.SelectColumns(T,{"dataset","layer","check_name","status","checked_at"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="obs",Item="dq_results"]}[Data], R = Table.SelectColumns(T,{"dataset","layer","check_name","status","checked_at"}) in R
+

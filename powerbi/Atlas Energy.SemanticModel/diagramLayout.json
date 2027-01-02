@@ -410,6 +410,54 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3334.3716702801275,
+            "y": 925.6064132172437
+          },
+          "nodeIndex": "obs_dq_results",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3618.3716702801275,
+            "y": 925.6064132172437
+          },
+          "nodeIndex": "obs_freshness",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3902.3716702801275,
+            "y": 937.6064132172437
+          },
+          "nodeIndex": "obs_incidents",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4186.3716702801285,
+            "y": 925.6064132172437
+          },
+          "nodeIndex": "obs_pipeline_runs",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

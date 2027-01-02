@@ -12,7 +12,12 @@ table fact_well_event
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: 3a4e751a-812a-42c1-bfff-db0dd572d703
+		summarizeBy: none
 		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column event_minute_utc
 		dataType: dateTime
@@ -41,12 +46,16 @@ table fact_well_event
 		sourceColumn: source_readings
 
 	column detection_lead_time_minutes
-		dataType: decimal
+		dataType: double
 		lineageTag: 5003ce48-788f-4f12-9b92-a56f44ff7b78
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: detection_lead_time_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition fact_well_event = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_well_event"]}[Data], R0 = Table.SelectColumns(T,{"well_id","event_date","event_minute_utc","event_class","event_state","has_event_label","source_readings","detection_lead_time_minutes"}), R = Table.TransformColumns(R0,{{"event_minute_utc", each if _ = null then null else DateTimeZone.RemoveZone(_), type nullable datetime}}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_well_event"]}[Data], R0 = Table.SelectColumns(T,{"well_id","event_date","event_minute_utc","event_class","event_state","has_event_label","source_readings","detection_lead_time_minutes"}), R = Table.TransformColumns(R0,{{"event_minute_utc", each if _ is datetimezone then DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)) else _, type nullable datetime}}) in R
 

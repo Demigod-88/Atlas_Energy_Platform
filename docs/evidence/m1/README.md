@@ -24,4 +24,4 @@ Session 4 recorded 83 generator tests passing and a seeded build of 30 Parquet t
 
 ## Qualification
 
-The active lake is the shared local filesystem at `C:\Users\DEMIGOD\Github\data\lake\atlas`, not MinIO. Synthetic data is fictional. D15 uses a generic BOM because private equipment schematics and the equipment list are not present in this checkout.
+The active lake is the shared local filesystem at `../platform/data/lake/atlas`, not MinIO. Synthetic data is fictional. D15 uses a generic BOM because private equipment schematics and the equipment list are not present in this checkout.

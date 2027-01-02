@@ -3,7 +3,8 @@ import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PLATFORM_ROOT = REPO_ROOT.parent
+# The shared services and their persistent data live in the sibling platform repo.
+PLATFORM_ROOT = REPO_ROOT.parent / "platform"
 
 
 def load_local_env():
@@ -32,11 +33,18 @@ def pg_kwargs():
     }
 
 
+def _configured_path(value, default):
+    path = Path(value).expanduser() if value else Path(default)
+    if not path.is_absolute():
+        path = REPO_ROOT / path
+    return path.resolve()
+
+
 def lake_root():
     env = load_local_env()
-    return Path(env.get("ATLAS_LAKE_ROOT") or PLATFORM_ROOT / "data" / "lake" / "atlas")
+    return _configured_path(env.get("ATLAS_LAKE_ROOT"), PLATFORM_ROOT / "data" / "lake" / "atlas")
 
 
 def duckdb_path():
     env = load_local_env()
-    return Path(env.get("ATLAS_DUCKDB") or PLATFORM_ROOT / "data" / "duckdb" / "atlas.duckdb")
+    return _configured_path(env.get("ATLAS_DUCKDB"), PLATFORM_ROOT / "data" / "duckdb" / "atlas.duckdb")

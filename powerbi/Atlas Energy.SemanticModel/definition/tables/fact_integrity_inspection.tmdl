@@ -17,13 +17,23 @@ table fact_integrity_inspection
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: 7c038506-85e0-491c-b329-128255b7dffe
+		summarizeBy: none
 		sourceColumn: inspection_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column due_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: 48a6c1da-9c7c-4b3e-a39d-55ae5727e5ac
+		summarizeBy: none
 		sourceColumn: due_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column inspection_type
 		dataType: string
@@ -42,5 +52,5 @@ table fact_integrity_inspection
 
 	partition fact_integrity_inspection = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_integrity_inspection"]}[Data], R = Table.SelectColumns(T,{"inspection_id","well_id","inspection_date","due_date","inspection_type","result","overdue_flag"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_integrity_inspection"]}[Data], R = Table.SelectColumns(T,{"inspection_id","well_id","inspection_date","due_date","inspection_type","result","overdue_flag"}) in R
 

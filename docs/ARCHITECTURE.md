@@ -1,6 +1,6 @@
 # Atlas Energy Platform — Architecture (v3, local-first)
 
-> **Implementation status (2026-12-15):** M0–M3 are complete. The filesystem lake, Postgres `wellops`/`cmms`/`stg`/`gold` schemas, 37 Silver models, 66 Gold models, full dbt tests, CI checks, and the saved MCP-validated Power BI semantic model are implemented. M4 and later milestones remain planned.
+> **Implementation status (2027-01-02):** M0-M6 implementation is complete. The Power BI Project contains 10 main report pages and 3 drill-through pages; the semantic model has 35 tables, 40 measures, and 57 relationships. This is a single-user portfolio report with no RLS roles. See docs/evidence/ for milestone evidence and qualifications.
 
 ## 1. Principles
 
@@ -47,8 +47,7 @@ flowchart LR
 | Object storage | Local filesystem at `data/lake/atlas`; optional SeaweedFS S3 endpoint | Local lake storage | Filesystem is the active shared-platform setup; SeaweedFS can be enabled with the `s3` profile |
 | Lake format | Parquet, Hive-partitioned | Bronze and Silver | One simple open format. Delta Lake enters at the Fabric and Databricks redo. |
 | Batch processing | **DuckDB** (SQL, Python, dbt-duckdb) | Bronze→Silver, validation, DQ checks, exploration | Handles this data volume comfortably on one machine; reads and writes Parquet and S3 |
-| OLTP | **PostgreSQL** (`wellops_oltp`) | Schemas `wellops` and `cmms`; logical replication on | Normalised operational systems; the source of CDC |
-| Warehouse | **PostgreSQL** (`atlas_dw`) | Schemas `stg`, `gold`, `obs`, `ops` | Power BI connects here; Silver is loaded in through DuckDB's Postgres extension |
+| PostgreSQL | PostgreSQL 18, database atlas | Schemas wellops, cmms, stg, gold, obs | One native database hosts operational source tables, staging, warehouse marts and observability; logical replication is enabled for CDC |
 | Streaming | Kafka (KRaft), Kafka Connect, Debezium | CDC and sensor topics | Maps to Eventstream or Pub/Sub |
 | Stream processing | PySpark Structured Streaming | The only Spark workload | Used where DuckDB cannot help (continuous streaming); retains Spark skills for the cloud redo |
 | Transformation | dbt Core v1: `dbt-duckdb` (Silver) and `dbt-postgres` (Gold) | Models, tests, docs, lineage | Two targets, one consistent testing and docs approach |
@@ -58,7 +57,7 @@ flowchart LR
 
 ## 4. Docker layout
 
-The shared platform is in the parent GitHub folder. Its active profiles provide Airflow, Kafka, Debezium Connect, Kafka UI, and Spark. PostgreSQL 18 runs as a native Windows service and publishes on localhost. The active lake root is `ATLAS_LAKE_ROOT` (default `../data/lake/atlas`); the optional SeaweedFS S3-compatible service is in the `s3` profile and is not required for the current batch build. DuckDB and Python ingestion run from the project environment.
+The shared platform is in the sibling ../platform repository. Its Compose profiles provide Airflow, Kafka, Kafka Connect (Debezium), Kafka UI and Spark. PostgreSQL 18 runs as a native Windows service and publishes on localhost. The active lake and DuckDB paths resolve under ../platform/data/ by default; ATLAS_LAKE_ROOT and ATLAS_DUCKDB override them. The active batch lake is filesystem-backed, not MinIO or SeaweedFS.
 
 ## 5. Medallion layers
 
@@ -93,7 +92,7 @@ Described in `DATA_DICTIONARY.md` Section 3: one Atlas calendar, with re-dating 
 - **Campaign tracker:** compares each open phase's elapsed hours with its P50 and P90 plan; raises a behind-plan alert past P90; raises NPT alerts on new NPT events.
 - **Well anomaly logic:** thresholds and rate-of-change on 3W pressure and temperature, with detection lead time measured against labels.
 - **Rig engine logic:** health index to predicted RUL, warning and critical thresholds.
-- Checkpoints in MinIO, watermarks for late data, `foreachBatch` sink writes alerts to `obs.alerts`. Poison messages go to the DLQ instead of stopping the job.
+- Checkpoints on the shared filesystem lake, watermarks for late data, `foreachBatch` sink writes alerts to `obs.alerts`. Poison messages go to the DLQ instead of stopping the job.
 
 ### M4 implemented streaming and CDC
 
@@ -153,12 +152,12 @@ Runbooks in `docs/runbooks/`, one per alert type. **INCIDENT_001:** the Orion We
 
 ## 13. Power BI
 
-- **Source:** the Postgres `atlas_dw` Gold schema, via Power BI Desktop's PostgreSQL connector (older versions needed the Npgsql provider installed; check your version). **Import mode**, so the report opens offline without Docker running.
+- **Source:** the PostgreSQL atlas database, Gold schema, via Power BI Desktop's PostgreSQL connector.
 - **Model:** the Gold star schema as-is, with a marked date table, role-playing dates (plan start, actual start, first rate), and relationships matching the dbt tests.
 - **Measures:** a documented DAX measure catalogue (time variance, cost variance and its three effects, WCE accuracy, rig performance index, learning curve, cost of delay, TRIR). Keep calculation logic in dbt where it is testable and use DAX for presentation-layer aggregation.
-- **Security:** row-level security roles per field.
-- **Pages:** the ten pages in the BRD, with drill-through from portfolio to campaign to well to phase.
-- **Delivery:** the M3 semantic model is saved as `powerbi/Atlas Energy.pbix`; model-view and readiness evidence are committed under `docs/evidence/`. Publishing to the Power BI service is optional and needs a licence. DuckDB is not a Power BI source here; Power BI reads Postgres.
+- **Security:** no model-level RLS roles are defined; report access is controlled outside the semantic model.
+- **Pages:** ten main pages plus three drill-through pages, following the BRD flow from portfolio to campaign to well to phase.
+- **Delivery:** the source of truth is powerbi/Atlas Energy.pbip; the .pbix file is retained as a legacy snapshot. The report PDF and screenshot evidence are maintained alongside the PBIP project and under docs/evidence/.
 
 ## 14. CI/CD and performance
 

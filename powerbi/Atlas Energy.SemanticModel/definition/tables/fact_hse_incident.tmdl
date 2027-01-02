@@ -30,7 +30,12 @@ table fact_hse_incident
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: c4b7f460-7521-4fcd-ad10-e2c6d9bf99dc
+		summarizeBy: none
 		sourceColumn: incident_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column hse_category
 		dataType: string
@@ -45,10 +50,14 @@ table fact_hse_incident
 		sourceColumn: severity
 
 	column hours_lost
-		dataType: decimal
+		dataType: double
 		lineageTag: 5302f9ab-fdd0-419c-944f-83e92d393fb8
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: hours_lost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column recordable_flag
 		dataType: boolean
@@ -57,5 +66,5 @@ table fact_hse_incident
 
 	partition fact_hse_incident = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_hse_incident"]}[Data], R = Table.SelectColumns(T,{"incident_id","field_id","drillship_id","phase_code","incident_date","hse_category","severity","hours_lost","recordable_flag"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_hse_incident"]}[Data], R = Table.SelectColumns(T,{"incident_id","field_id","drillship_id","phase_code","incident_date","hse_category","severity","hours_lost","recordable_flag"}) in R
 

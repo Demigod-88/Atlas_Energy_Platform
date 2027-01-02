@@ -20,49 +20,86 @@ table fact_phase_cost_line
 		lineageTag: d5459791-6946-498b-b692-2d894399844f
 		sourceColumn: cost_category
 
-	column afe_amount_usd
-		dataType: decimal
-		lineageTag: 611eaf83-021d-440f-8293-94f23da6e4e3
+	column drillship_id
+		dataType: string
+		isHidden
+		lineageTag: 8565fb5b-6695-4304-af5b-42635c936f9d
 		summarizeBy: none
+		sourceColumn: drillship_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column afe_amount_usd
+		dataType: double
+		lineageTag: 611eaf83-021d-440f-8293-94f23da6e4e3
+		summarizeBy: sum
 		sourceColumn: afe_amount_usd
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column wce_latest_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: c1d8546a-3b71-4ee2-9f07-59f9d8f8dc28
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: wce_latest_usd
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column actual_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 097dc80c-61d1-4366-a628-33b2f572723e
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: actual_usd
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column actual_minus_afe_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: f9ad5cca-7731-4314-b88a-4450e9838802
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: actual_minus_afe_usd
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column time_effect_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 7d09d61e-2978-4824-99c4-e0e7117ddf37
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: time_effect_usd
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column rate_effect_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 596dba1b-0f3b-4a10-92bf-bb2cb3cfdd96
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: rate_effect_usd
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column other_effect_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 1e75daa7-e883-40f0-8a51-ddd08de69302
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: other_effect_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition fact_phase_cost_line = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_phase_cost_line"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","cost_category","afe_amount_usd","wce_latest_usd","actual_usd","actual_minus_afe_usd","time_effect_usd","rate_effect_usd","other_effect_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_phase_cost_line"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","cost_category","drillship_id","afe_amount_usd","wce_latest_usd","actual_usd","actual_minus_afe_usd","time_effect_usd","rate_effect_usd","other_effect_usd"}) in R
 

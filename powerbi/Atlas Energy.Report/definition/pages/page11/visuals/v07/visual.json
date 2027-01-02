@@ -1,74 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "v07",
   "position": {
-    "x": 30,
-    "y": 678,
+    "x": 260,
+    "y": 661,
     "z": 7,
-    "width": 916,
-    "height": 382,
+    "height": 399,
+    "width": 803,
     "tabOrder": 7
   },
   "visual": {
     "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "columnHeaders": [
-        {
-          "properties": {
-            "autoSizeColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "columnAdjustment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'growToFit'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Wells (right-click to drill to well)'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
     "query": {
       "queryState": {
         "Values": {
@@ -126,7 +68,8 @@
                   "Property": "Actual Hours"
                 }
               },
-              "queryRef": "_Measures.Actual Hours"
+              "queryRef": "_Measures.Actual Hours",
+              "active": true
             },
             {
               "field": {
@@ -139,7 +82,8 @@
                   "Property": "Hours Overrun %"
                 }
               },
-              "queryRef": "_Measures.Hours Overrun %"
+              "queryRef": "_Measures.Hours Overrun %",
+              "active": true
             },
             {
               "field": {
@@ -152,7 +96,8 @@
                   "Property": "Actual Cost"
                 }
               },
-              "queryRef": "_Measures.Actual Cost"
+              "queryRef": "_Measures.Actual Cost",
+              "active": true
             },
             {
               "field": {
@@ -165,11 +110,107 @@
                   "Property": "NPT Hours"
                 }
               },
-              "queryRef": "_Measures.NPT Hours"
+              "queryRef": "_Measures.NPT Hours",
+              "active": true
             }
           ]
         }
       }
-    }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wells (right-click to drill to well)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#334E68'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

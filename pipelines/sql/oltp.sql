@@ -286,3 +286,5 @@ CREATE TABLE IF NOT EXISTS obs.incidents (
     time_to_resolve_seconds bigint,
     postmortem_path text
 );
+ALTER TABLE obs.incidents ADD COLUMN IF NOT EXISTS cause text;
+ALTER TABLE obs.incidents ADD COLUMN IF NOT EXISTS remediation text;

@@ -39,13 +39,23 @@ table fact_work_order
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: a27a31f3-66f2-4296-9331-74c999923bdd
+		summarizeBy: none
 		sourceColumn: opened_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column closed_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: c2d07b69-e8f9-4321-974a-2724fc424aff
+		summarizeBy: none
 		sourceColumn: closed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column wo_type
 		dataType: string
@@ -63,10 +73,14 @@ table fact_work_order
 		sourceColumn: status
 
 	column duration_hours
-		dataType: decimal
+		dataType: double
 		lineageTag: 63407667-6caf-4152-9d2c-26d7a6590c90
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column backlog_flag
 		dataType: boolean
@@ -75,5 +89,5 @@ table fact_work_order
 
 	partition fact_work_order = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_work_order"]}[Data], R = Table.SelectColumns(T,{"work_order_id","equipment_id","drillship_id","technician_id","fault_code_id","linked_npt_id","opened_date","closed_date","wo_type","priority","status","duration_hours","backlog_flag"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_work_order"]}[Data], R = Table.SelectColumns(T,{"work_order_id","equipment_id","drillship_id","technician_id","fault_code_id","linked_npt_id","opened_date","closed_date","wo_type","priority","status","duration_hours","backlog_flag"}) in R
 

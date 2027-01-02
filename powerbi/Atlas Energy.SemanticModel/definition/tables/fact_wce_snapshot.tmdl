@@ -38,6 +38,8 @@ table fact_wce_snapshot
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column snapshot_seq
 		dataType: int64
 		lineageTag: f631adb1-fa5d-4ba4-9a6c-3a784ccbb5d3
@@ -47,20 +49,24 @@ table fact_wce_snapshot
 		annotation SummarizationSetBy = Automatic
 
 	column wce_amount_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: e6a99a42-e6c2-4042-8b17-8658f9894c66
 		summarizeBy: sum
 		sourceColumn: wce_amount_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column well_pct_complete
-		dataType: decimal
+		dataType: double
 		lineageTag: cb1af5f4-a58d-433e-b933-43a0acc33c05
 		summarizeBy: sum
 		sourceColumn: well_pct_complete
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column completion_bucket
 		dataType: string
@@ -71,30 +77,36 @@ table fact_wce_snapshot
 		annotation SummarizationSetBy = Automatic
 
 	column final_actual_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: c0044408-5a1f-4e0f-bb1d-91f272395e37
 		summarizeBy: sum
 		sourceColumn: final_actual_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column wce_error_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: acffd5ea-e424-4ed2-a125-fd3510bb6eb1
 		summarizeBy: sum
 		sourceColumn: wce_error_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column wce_absolute_pct_error
-		dataType: decimal
+		dataType: double
 		lineageTag: d871c5f2-1ea1-44c4-8d46-8a907cbc13d9
 		summarizeBy: sum
 		sourceColumn: wce_absolute_pct_error
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fact_wce_snapshot = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_wce_snapshot"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","cost_category","snapshot_date","snapshot_seq","wce_amount_usd","well_pct_complete","completion_bucket","final_actual_usd","wce_error_usd","wce_absolute_pct_error"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_wce_snapshot"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","cost_category","snapshot_date","snapshot_seq","wce_amount_usd","well_pct_complete","completion_bucket","final_actual_usd","wce_error_usd","wce_absolute_pct_error"}) in R
 

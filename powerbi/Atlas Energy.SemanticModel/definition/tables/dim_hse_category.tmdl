@@ -9,5 +9,5 @@ table dim_hse_category
 
 	partition dim_hse_category = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_hse_category"]}[Data], R = Table.SelectColumns(T,{"hse_category"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_hse_category"]}[Data], R = Table.SelectColumns(T,{"hse_category"}) in R
 

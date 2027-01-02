@@ -9,5 +9,5 @@ table dim_cost_category
 
 	partition dim_cost_category = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_cost_category"]}[Data], R = Table.SelectColumns(T,{"cost_category"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_cost_category"]}[Data], R = Table.SelectColumns(T,{"cost_category"}) in R
 

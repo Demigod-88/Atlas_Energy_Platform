@@ -20,6 +20,8 @@ table dim_drillship_rate
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column valid_to
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -29,8 +31,10 @@ table dim_drillship_rate
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column dayrate_usd
-		dataType: decimal
+		dataType: double
 		formatString: $#,0
 		lineageTag: 80e11404-aebb-4b42-9f6e-8c9ebfb07e7f
 		summarizeBy: sum
@@ -48,5 +52,5 @@ table dim_drillship_rate
 
 	partition dim_drillship_rate = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_drillship"]}[Data], R = Table.SelectColumns(T,{"drillship_id","valid_from","valid_to","dayrate_usd","is_current"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_drillship"]}[Data], R = Table.SelectColumns(T,{"drillship_id","valid_from","valid_to","dayrate_usd","is_current"}) in R
 

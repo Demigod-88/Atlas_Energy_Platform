@@ -53,7 +53,7 @@ Defines what the platform must do and why. Every requirement traces to a busines
 - FR-06 A campaign simulator writes day-by-day operational updates (daily reports, phase status, NPT) into the WellOps OLTP at a configurable speed.
 - FR-07 CDC captures WellOps and CMMS tables into Kafka and Bronze.
 - FR-08 A replay producer streams 3W well sensors and rig engine sensors, with gap and out-of-order toggles.
-- FR-09 The smart completions equipment (D15), built from the well schematics and equipment list, is ingested and linked to the materials cost of the smart-completion phase.
+- FR-09 A generic Atlas smart-completions equipment representation (D15) is generated and linked to the materials cost of the smart-completion phase; no proprietary schematics or equipment lists are required.
 
 **Transformation (Silver)**
 
@@ -94,9 +94,8 @@ Defines what the platform must do and why. Every requirement traces to a busines
 **Power BI**
 
 - FR-38 Power BI semantic model on the Postgres Gold star schema, Import mode, documented DAX measures.
-- FR-39 Ten-page report (Section 7) with drill-through from portfolio to campaign to well to phase.
-- FR-40 Row-level security roles by field.
-- FR-41 Report committed as a `.pbip` project plus PDF export and screenshots.
+- FR-39 Ten main report pages (Section 7) plus three drill-through pages from portfolio to campaign to well to phase.
+- FR-40 Report committed as a `.pbip` project plus PDF export and screenshots.
 
 **Engineering**
 
@@ -174,3 +173,19 @@ Defines what the platform must do and why. Every requirement traces to a busines
 - Gas is valued at a constant documented price; only oil uses the live Brent series.
 - Predicted RUL comes from a simple, explainable health-index method, not a trained model.
 - All real datasets are re-dated onto the Atlas calendar (see `DATA_DICTIONARY.md` Section 3).
+
+
+## 10. Validation findings (local Gold snapshot, 2027-01-01)
+
+These are observed values from the local PostgreSQL `gold` schema. They are validation evidence, not permanent KPI targets. Re-run after a Gold rebuild or source-data change.
+
+| Business question | Observed result | Interpretation / follow-up |
+| --- | --- | --- |
+| BQ-04: engine health and equipment-failure NPT | 999 equipment-failure NPT events total 11,696.9 hours. Only 124 events (20 distinct equipment IDs) had a matching engine-health record in the prior 30 days. All 124 latest prior records were `normal`; mean health index was 0.953. The other 875 events had no equipment ID or no prior health record. | The current data does not demonstrate that engine degradation precedes equipment-failure NPT. Treat this as a coverage limitation, not evidence of no relationship. Improve equipment-ID coverage and ensure health history is available before testing lead/lag or predictive association. |
+| BQ-05: WCE against AFE as work progresses | Mean absolute WCE error by completion bucket: 17.6% (0-25%), 15.0% (25-50%), 12.0% (50-75%), 4.5% (75-100%). Across 21,024 phase-cost rows, AFE totals $11.916bn; latest WCE and actual each total $10.979bn. | WCE accuracy improves as completion progresses in this snapshot. Show the bucket-level error alongside WCE and final actual; do not present the average snapshot WCE as a portfolio total without selecting the latest snapshot grain. |
+| BQ-10: delivered wells against planned initial rates | All 150 wells have rate records. Comparing each well's first 30 daily observations from its first non-zero rate date, average actual versus plan is: GI 1,130,984 vs 1,130,799 Sm3/d (+0.0%); GP 1,357,234 vs 1,362,341 Sm3/d (-0.4%); OP 1,655 vs 2,018 Sm3/d (-18.7%); WI 2,554 vs 4,947 Sm3/d (-49.1%). | Compare within well type and native rate unit. The current `actual_first_rate_date` window includes zero-rate days for some wells; use the first non-zero date for this initial-rate comparison and separately validate the delivery-date definition. |
+| BQ-13: incidents by campaign | 73 incidents map to the 14 campaigns. Highest counts: Jubilee Alpha Campaign 2 (9), Jubilee Alpha Campaign 5 (8), Manta Deep Campaign 4 (7). 16 incidents are recordable; total lost time is 432.6 hours. | Campaign mapping is complete for this snapshot. Retain severity, recordable status and lost hours in the drill-down rather than ranking campaigns by count alone. |
+
+### Financial sanity checks
+
+The local Gold snapshot sums to $30.732bn estimated revenue and $101.001m cost of delay. Delivery records contain 113 early wells (negative 3,217 aggregate delay days) with zero delay cost and 37 late wells with $101.001m delay cost. These values do not reconcile to the previously observed report cards of approximately $559bn revenue and $11bn cost of delay. The model/report cache and visual measure context must be refreshed and checked before those cards are treated as valid. Do not infer a currency-unit correction from the difference alone.

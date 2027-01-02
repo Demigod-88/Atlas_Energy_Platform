@@ -20,6 +20,8 @@ table fact_well_delivery
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column actual_first_rate_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -28,6 +30,8 @@ table fact_well_delivery
 		sourceColumn: actual_first_rate_date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column actual_first_work_date
 		dataType: dateTime
@@ -38,6 +42,8 @@ table fact_well_delivery
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column actual_delivery_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -46,6 +52,8 @@ table fact_well_delivery
 		sourceColumn: actual_delivery_date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column actual_delivery_days
 		dataType: int64
@@ -56,28 +64,34 @@ table fact_well_delivery
 		annotation SummarizationSetBy = Automatic
 
 	column original_afe_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 0cdad9d0-9e51-433a-b06b-8c7fba1520ff
 		summarizeBy: sum
 		sourceColumn: original_afe_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column latest_wce_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: df3c79a9-cae4-4034-8a11-1337253e53bf
 		summarizeBy: sum
 		sourceColumn: latest_wce_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column actual_total_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: ecbe1138-9303-4624-b5e1-98aeb05395c9
 		summarizeBy: sum
 		sourceColumn: actual_total_usd
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column delay_days
 		dataType: int64
@@ -88,14 +102,16 @@ table fact_well_delivery
 		annotation SummarizationSetBy = Automatic
 
 	column cost_of_delay_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 9d639262-5629-4f38-934a-86c4984e3eb3
 		summarizeBy: sum
 		sourceColumn: cost_of_delay_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fact_well_delivery = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_well_delivery"]}[Data], R = Table.SelectColumns(T,{"well_id","planned_first_rate_date","actual_first_rate_date","actual_first_work_date","actual_delivery_date","actual_delivery_days","original_afe_usd","latest_wce_usd","actual_total_usd","delay_days","cost_of_delay_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_well_delivery"]}[Data], R = Table.SelectColumns(T,{"well_id","planned_first_rate_date","actual_first_rate_date","actual_first_work_date","actual_delivery_date","actual_delivery_days","original_afe_usd","latest_wce_usd","actual_total_usd","delay_days","cost_of_delay_usd"}) in R
 

@@ -13,6 +13,8 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column date_key
 		dataType: int64
 		isHidden
@@ -106,6 +108,8 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column month_start
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -115,7 +119,9 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition dim_date = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_date"]}[Data], R = Table.SelectColumns(T,{"date_day","date_key","year","quarter","month","month_name","month_short","day_of_month","iso_weekday","weekday_name","is_weekend","week_start","month_start"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_date"]}[Data], R = Table.SelectColumns(T,{"date_day","date_key","year","quarter","month","month_name","month_short","day_of_month","iso_weekday","weekday_name","is_weekend","week_start","month_start"}) in R
 

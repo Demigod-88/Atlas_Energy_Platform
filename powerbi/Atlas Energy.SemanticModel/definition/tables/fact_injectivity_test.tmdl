@@ -17,7 +17,12 @@ table fact_injectivity_test
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: c8bcde7e-7490-4eee-a7f8-87a33b9f6c05
+		summarizeBy: none
 		sourceColumn: test_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column zone_no
 		dataType: int64
@@ -32,24 +37,36 @@ table fact_injectivity_test
 		sourceColumn: step_no
 
 	column injection_rate_sm3d
-		dataType: decimal
+		dataType: double
 		lineageTag: 7f5d6a97-db01-46c9-8e91-9ad134922890
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: injection_rate_sm3d
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column pressure_bar
-		dataType: decimal
+		dataType: double
 		lineageTag: 6082247f-2aa0-48c5-886b-120a9e520529
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: pressure_bar
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column injectivity_index
-		dataType: decimal
+		dataType: double
 		lineageTag: f8f5107e-7309-42cb-969b-c8a52a30c850
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: injectivity_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition fact_injectivity_test = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_injectivity_test"]}[Data], R = Table.SelectColumns(T,{"test_id","well_id","test_date","zone_no","step_no","injection_rate_sm3d","pressure_bar","injectivity_index"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_injectivity_test"]}[Data], R = Table.SelectColumns(T,{"test_id","well_id","test_date","zone_no","step_no","injection_rate_sm3d","pressure_bar","injectivity_index"}) in R
 

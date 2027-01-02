@@ -115,6 +115,18 @@ def check_freshness(simulate_orion_drop: bool = False) -> int:
             checks += 1
 
         connector_status = _connector_status()
+        if connector_status == "healthy":
+            last_seen = checked_at
+        else:
+            cur.execute(
+                """SELECT COALESCE(
+                     (SELECT last_event_ts FROM obs.freshness
+                      WHERE source = 'debezium:atlas-wellops-cmms'),
+                     (SELECT MIN(started_at) FROM obs.incidents
+                      WHERE incident_id = 'INCIDENT_002' AND resolved_at IS NULL))"""
+            )
+            last_seen = cur.fetchone()[0]
+        outage = int((checked_at - last_seen).total_seconds()) if last_seen else None
         cur.execute(
             """INSERT INTO obs.freshness
                (source, last_event_ts, expected_interval_seconds, lag_seconds, status, checked_at)
@@ -125,8 +137,7 @@ def check_freshness(simulate_orion_drop: bool = False) -> int:
                  lag_seconds = EXCLUDED.lag_seconds,
                  status = EXCLUDED.status,
                  checked_at = EXCLUDED.checked_at""",
-            (checked_at if connector_status == "healthy" else None,
-             0 if connector_status == "healthy" else None, connector_status, checked_at),
+            (last_seen, outage, connector_status, checked_at),
         )
         print(f"debezium:atlas-wellops-cmms: {connector_status.upper()}")
         checks += 1

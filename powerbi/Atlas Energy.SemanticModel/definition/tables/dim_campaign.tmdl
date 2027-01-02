@@ -35,6 +35,8 @@ table dim_campaign
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column planned_end_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -43,6 +45,8 @@ table dim_campaign
 		sourceColumn: planned_end_date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column actual_start_date
 		dataType: dateTime
@@ -53,6 +57,8 @@ table dim_campaign
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column actual_end_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -61,6 +67,8 @@ table dim_campaign
 		sourceColumn: actual_end_date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column planned_well_count
 		dataType: int64
@@ -80,5 +88,5 @@ table dim_campaign
 
 	partition dim_campaign = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_campaign"]}[Data], R = Table.SelectColumns(T,{"campaign_id","campaign_name","primary_drillship_id","planned_start_date","planned_end_date","actual_start_date","actual_end_date","planned_well_count","status"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_campaign"]}[Data], R = Table.SelectColumns(T,{"campaign_id","campaign_name","primary_drillship_id","planned_start_date","planned_end_date","actual_start_date","actual_end_date","planned_well_count","status"}) in R
 

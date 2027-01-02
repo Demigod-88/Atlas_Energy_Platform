@@ -19,5 +19,5 @@ table dim_fault_code
 
 	partition dim_fault_code = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_fault_code"]}[Data], R = Table.SelectColumns(T,{"fault_code_id","fault_code","description"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_fault_code"]}[Data], R = Table.SelectColumns(T,{"fault_code_id","fault_code","description"}) in R
 

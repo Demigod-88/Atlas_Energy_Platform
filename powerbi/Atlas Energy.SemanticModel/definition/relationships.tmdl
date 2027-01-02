@@ -232,3 +232,6 @@ relationship wo_date_closed
 	fromColumn: fact_work_order.closed_date
 	toColumn: dim_date.date_day
 
+relationship costline_drillship
+	fromColumn: fact_phase_cost_line.drillship_id
+	toColumn: dim_drillship.drillship_id

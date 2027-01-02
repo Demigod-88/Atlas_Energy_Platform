@@ -29,6 +29,8 @@ table fact_daily_operations
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column phase_code
 		dataType: string
 		isHidden
@@ -63,22 +65,26 @@ table fact_daily_operations
 		annotation SummarizationSetBy = Automatic
 
 	column activity_hours
-		dataType: decimal
+		dataType: double
 		lineageTag: 8c749280-b9fb-4942-a9b0-06febc88d422
 		summarizeBy: sum
 		sourceColumn: activity_hours
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column depth_md_m
-		dataType: decimal
+		dataType: double
 		lineageTag: df154943-30a7-4aca-9258-5c1b581eed5c
 		summarizeBy: sum
 		sourceColumn: depth_md_m
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fact_daily_operations = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_daily_operations"]}[Data], R = Table.SelectColumns(T,{"report_id","well_id","report_date","phase_code","report_type","activity_code","activity_state","activity_hours","depth_md_m"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_daily_operations"]}[Data], R = Table.SelectColumns(T,{"report_id","well_id","report_date","phase_code","report_type","activity_code","activity_state","activity_hours","depth_md_m"}) in R
 

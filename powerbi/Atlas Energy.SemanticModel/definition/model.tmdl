@@ -13,6 +13,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
+annotation PBI_QueryOrder = ["dim_date","dim_field","dim_campaign","dim_well","dim_drillship","dim_drillship_rate","dim_phase","dim_well_type","dim_completion_design","dim_cost_category","dim_npt_cause","dim_hse_category","dim_event_type","dim_equipment","dim_fault_code","fact_phase_performance","fact_phase_cost_line","fact_wce_snapshot","fact_well_delivery","fact_daily_operations","fact_npt_event","fact_injectivity_test","fact_well_rate_daily","fact_integrity_inspection","fact_rig_engine_health","fact_work_order","fact_hse_incident","fact_field_opex","fact_commodity_price_daily","fact_well_event","obs_freshness","obs_dq_results","obs_pipeline_runs","obs_incidents","PgServer","PgDatabase"]
+
 ref table dim_date
 ref table dim_field
 ref table dim_campaign
@@ -44,9 +46,10 @@ ref table fact_field_opex
 ref table fact_commodity_price_daily
 ref table fact_well_event
 ref table _Measures
-
-ref cultureInfo en-US
 ref table obs_freshness
 ref table obs_dq_results
 ref table obs_pipeline_runs
 ref table obs_incidents
+
+ref cultureInfo en-US
+

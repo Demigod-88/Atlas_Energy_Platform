@@ -31,6 +31,20 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 
 ## Entries
 
+### Session 16 - 2027-01-01 - M6 model and business-question validation
+
+**Built:** Corrected the `Actual Cost` measure definition in the PBIP semantic-model TMDL to sum `fact_phase_cost_line[actual_usd]`, so the page 5 cost-category visual can respond to the existing cost-category relationship. Updated the README semantic-model inventory to 35 tables, 40 measures and 57 relationships. Added observed BQ-04, BQ-05, BQ-10 and BQ-13 findings and financial sanity checks to the existing BRD.
+
+**Verified:** PostgreSQL Gold connectivity succeeded. The local Gold snapshot has 150 delivery wells, 126,144 WCE snapshots, 73 HSE incidents, 2,661 NPT events and 71,744 engine-health records. WCE mean absolute error falls from 17.6% at 0-25% completion to 4.5% at 75-100%. First-30-nonzero-day rate comparisons were calculated separately by well type. The local Gold financial totals are $30.732bn estimated revenue and $101.001m cost of delay, not the previously observed report-card values of approximately $559bn and $11bn.
+
+**Decisions:** No RLS roles, video deliverable, commit or push. The shared Docker platform remains in the sibling `../platform` directory. Airflow is currently running; Kafka, Kafka Connect/Debezium and Spark are not running in the current container set. Their Compose profiles and named Kafka data volume remain present. Debezium is left stopped for the user's own test.
+
+**Broke / fixed:** The page 5 visual used `[Actual Cost]` sourced from `fact_phase_performance`, which cannot be sliced by `dim_cost_category`. The TMDL measure definition was corrected to use the category-grain cost fact. The Power BI MCP refresh/live-model confirmation is still pending; the source definition change is not claimed as a completed live Desktop refresh.
+
+**Next:** Reconnect to the open Power BI model, apply/verify the measure update through the modelling MCP, refresh the relevant model partitions, and reconcile the report cards against Gold. Complete the equipment-health/NPT coverage issue and confirm the first-rate date definition before marking M6 complete.
+
+**Open questions:** The equipment-failure NPT subset has only 124 events with a prior 30-day health record, and all matched records are normal; current data does not establish predictive association. Confirm the live PBIX refresh and visual totals before publishing.
+
 ### Session 15 — 2026-12-29 — M1–M5 evidence strengthening
 
 **Built:** Added three enlarged, explicitly derived detail crops from the original M3 Power BI model screenshot. Captured a fresh Kafka Connect connector/task status view and a fresh Airflow component-health view from their local REST endpoints. Updated the M3, M4 and M5 evidence notes and the top-level evidence index. Updated the M4 live status record.
@@ -83,7 +97,7 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 
 **Broke / fixed:** The first freshness comparison incorrectly compared field timelines with each other and marked two healthy historical feeds stale. Changed the check to compare each field against its own expected campaign end date. The first in-container connector check used localhost; configured the Kafka Connect service hostname for Airflow tasks.
 
-**Next:** Begin M6: finish the ten-page Power BI report, field-level RLS tests, PBIP/PDF exports, README walkthrough, and demo.
+**Next:** Complete M6: finish the ten main Power BI pages and three drill-through pages, validate the report, capture screenshots, publish Gold samples, and update the README. No RLS roles or video deliverable are in scope.
 
 **Open questions:** M6 remains open. INCIDENT_002 remains a stretch exercise.
 
@@ -115,7 +129,7 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 **Open questions:** None.
 
 ### Session 8 — 2026-12-07 — Milestone M3 (Power BI semantic model built; save and screenshots open)
-**Built:** Power BI Import model over atlas.gold, built via the Power BI modeling connector: PgServer/PgDatabase parameters, 14 dimensions + dim_drillship_rate, 15 facts, _Measures table with 40 DAX measures, 57 relationships (51 active, 6 inactive role-playing dates), dim_date marked as date table, Auto date/time disabled. TMDL exported to powerbi/tmdl_export.
+**Built:** Power BI Import model over atlas.gold, built via the Power BI modeling connector: PgServer/PgDatabase parameters, 14 dimensions + dim_drillship_rate, 15 facts, _Measures table with 40 DAX measures, 57 relationships (51 active, 6 inactive role-playing dates), dim_date marked as date table, Auto date/time disabled. The model is versioned as TMDL in the Power BI Project.
 **Verified:** Row counts match Gold (150 wells, 3,504 phase rows, 1,892,923 sensor windows, 9,942 Brent rows). Cost Variance Reconciliation = 0. Total WCE = total actual. I-14 rediscovered in-model: DS-03 hours ratio 1.228 (worst), Orion West NPT 10,765.13 h, Manta Deep avg phase hours 54.14, learning ratio 1.21 to 0.87. Zero orphan rows on all relationships.
 **Decisions:** Pure star; dimensions filter facts only. SCD2 dims import is_current rows (dim_well, dim_drillship, dim_equipment); rate history in dim_drillship_rate. fact_well_event_* optimisation/partition tables excluded. fact_hse_incident.well_id not imported. Active date relationships: planned start (phase), actual delivery (delivery), opened (work order), inspection date (integrity); others inactive for USERELATIONSHIP. Added ex-contingency cost measures.
 **Broke / fixed:** Second fact batch failed silently on first create and was re-created; Desktop auto-created 27 date relationships (Auto date/time), removed with model annotation and table deletes.
@@ -170,7 +184,7 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 **Decisions:** Shared platform profiles used, no "Atlas profile"; healthcheck exit criterion amended. Atlas has its own database `atlas`. Six completion designs P1Z, P2Z, P3Z, I1Z, I2Z, I3Z; Atlas builds its own generic versions and the original schematic PDFs stay private (reference_private/, gitignored, never committed or published). A-01 confirmed; A-05 confirmed as a simplification. Injector mix I3Z 30%, I2Z 30%, I1Z 40%. D09 uses sampled vocabulary and comment text from the Volve DDRs with generated structure; D09 gets report_type, activity_state and state_detail. 3W real = WELL-* instances only (40 wells, reused with the crosswalk). C-MAPSS uses train_FD001 only. Brent and ROP csv kept in datasets/raw; F9A used privately for ROP calibration only; a live ROP stream is an M4 stretch needing a BQ first. Power BI stays in Import mode (composite model for obs.alerts is an M6 stretch). HSE (D22) stays synthetic; BSEE optional benchmark.
 **Broke / fixed:** Docker engine not ready on first run; commands run from the wrong folder; git not installed (winget); docs sat in Project_Documentations; first inventory run used the old v1 script; my file-name search missed the Volve DDR folders and wrongly concluded none existed (corrected after you spotted the folders).
 **Next:** Start M1A in a new chat in the Atlas project: config file and reference tables (fields, drillships, phase catalogue).
-**Open questions:** ARCHITECTURE.md not yet in docs/; check PROJECT_INSTRUCTIONS.md for employer content before any push to GitHub; filesystem lake at data\lake\atlas instead of MinIO needs doc edits at M1B; Airflow cannot see data\duckdb and the image has no dbt (decide at M1B); GitHub remote not yet created; Volve well count and mapping of Volve activity codes to the 24 phases (M1A).
+**Open questions:** ARCHITECTURE.md not yet in docs/; check for employer content before any push to GitHub; filesystem lake at data\lake\atlas instead of MinIO needs doc edits at M1B; Airflow cannot see data\duckdb and the image has no dbt (decide at M1B); GitHub remote not yet created; Volve well count and mapping of Volve activity codes to the 24 phases (M1A).
 
 ### Session 2 — Corrections applied, hand-off to the Atlas project
 
@@ -198,3 +212,31 @@ Ask Claude at the end of each session: "Write a build log entry for this session
 **Broke / fixed:** none.
 **Next:** run `scripts/inventory_datasets.py` against the dataset folders and reconcile `DATA_DICTIONARY.md`, then reset Docker and write the compose file.
 **Open questions:** whether the Volve download includes the daily drilling reports (decides if D06 is real or synthetic).
+
+
+### Session 17 - 2027-01-02 - Documentation and public-release preparation
+
+**Built:** Reconciled the README, architecture, Power BI guide, data dictionary and milestone plan with the current implementation inventory. Added a public-release checklist and an M6 evidence index. Documented the single-database PostgreSQL layout, filesystem-backed shared lake, 35-table semantic model, single-user/no-RLS report design, and remaining source-data licensing decisions.
+
+**Verified:** Confirmed the PBIP project and existing milestone evidence folders are present. Confirmed the current Power BI README had stale M3 wording and a stale Actual Cost example; corrected the measure example to use fact_phase_cost_line[actual_usd]. No connector, database, report model, commit or remote repository was changed in this documentation pass.
+
+**Limitations:** No new Power BI screenshots or PDF export were fabricated. Existing PDF export must be visually checked against the final saved PBIP before public use. No software licence was selected on the owner's behalf. Third-party data redistribution rights remain to be checked individually.
+
+**Next:** Review the release checklist, verify third-party dataset terms, decide the project software licence, capture current Power BI evidence if desired, then run the final staged-diff and secret scan before publication.
+
+
+### Session 18 - 2027-01-02 - Project licence
+
+**Built:** Added the root MIT License for original Atlas source code and documentation, with copyright attributed to Demigod-88. Updated the README and public-release checklist to state the licence scope and explicitly exclude third-party datasets, trademarks and external assets.
+
+**Limitations:** This licence does not clear Volve, Petrobras 3W, NASA C-MAPSS, Brent-price data, images, fonts or other third-party assets for redistribution. Their individual terms and notices still require verification.
+
+### Session 19 - 2027-01-02 - Actual cost by drillship
+
+**Built:** Added `drillship_id` to `gold.fact_phase_cost_line` (taken from `fact_phase_performance`, so rig swaps are respected) and an active relationship to `dim_drillship`.
+
+**Verified:** dbt build of the model passed (10 of 10, including 9 data tests). Actual cost across the five drillships sums to the $10.98bn total with no unassigned rows. Ruff, sqlfluff and 88 pytest tests passed. The edited TMDL loads offline.
+
+**Broke / fixed:** Actual cost was not filtered by drillship, so "Cost variance by drillship" showed identical bars and the Campaign Detail well table repeated wells under every rig.
+
+**Next:** Reopen the PBIP, refresh, check Rig Performance and Campaign Detail, then re-export the PDF and commit it.

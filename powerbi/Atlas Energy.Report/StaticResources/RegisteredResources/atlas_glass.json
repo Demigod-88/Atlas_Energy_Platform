@@ -10,7 +10,7 @@
     "#2EC27E",
     "#5C6B7A"
   ],
-  "foreground": "#12263F",
+  "foreground": "#0F2438",
   "background": "#FFFFFF",
   "tableAccent": "#1170E4",
   "good": "#0E8F5B",
@@ -83,6 +83,11 @@
               }
             },
             "fontSize": 11
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
           }
         ]
       }
@@ -254,5 +259,6 @@
         ]
       }
     }
-  }
+  },
+  "foregroundNeutralSecondary": "#334E68"
 }

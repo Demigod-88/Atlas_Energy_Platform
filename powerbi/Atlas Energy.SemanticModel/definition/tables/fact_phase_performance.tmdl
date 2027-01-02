@@ -46,6 +46,8 @@ table fact_phase_performance
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column planned_end_date
 		dataType: dateTime
 		formatString: yyyy-MM-dd
@@ -55,45 +57,57 @@ table fact_phase_performance
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column planned_hours_p10
-		dataType: decimal
+		dataType: double
 		lineageTag: 32246b3f-c909-4378-a2e3-ce60fe5ac881
 		summarizeBy: sum
 		sourceColumn: planned_hours_p10
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column planned_hours_p50
-		dataType: decimal
+		dataType: double
 		lineageTag: 3b5cba27-5ecb-433f-a388-b6684d17cc7d
 		summarizeBy: sum
 		sourceColumn: planned_hours_p50
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column planned_hours_p90
-		dataType: decimal
+		dataType: double
 		lineageTag: c925bcc6-2cd0-4742-884c-b8bf627f6b38
 		summarizeBy: sum
 		sourceColumn: planned_hours_p90
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column actual_hours
-		dataType: decimal
+		dataType: double
 		lineageTag: 6146d09b-5302-4ac1-8ca9-6dbc7472d886
 		summarizeBy: sum
 		sourceColumn: actual_hours
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column npt_hours
-		dataType: decimal
+		dataType: double
 		lineageTag: 244b4aff-7fa7-45fb-816d-0635651f537d
 		summarizeBy: sum
 		sourceColumn: npt_hours
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column actual_start_ts_utc
 		dataType: dateTime
@@ -112,86 +126,106 @@ table fact_phase_performance
 		annotation SummarizationSetBy = Automatic
 
 	column afe_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: bd31caf4-5518-4c36-8194-096bc4188e37
 		summarizeBy: sum
 		sourceColumn: afe_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column wce_latest_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 2471f498-4e08-46e3-87fa-ac5dc1989962
 		summarizeBy: sum
 		sourceColumn: wce_latest_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column actual_cost_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: aab55716-7a50-4182-8180-9d592b30b756
 		summarizeBy: sum
 		sourceColumn: actual_cost_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column cost_variance_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 7a44ed20-34f0-4727-aebe-eb53997cd996
 		summarizeBy: sum
 		sourceColumn: cost_variance_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column time_effect_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 342bf1f8-85ae-448d-b064-e0c1bbe0313f
 		summarizeBy: sum
 		sourceColumn: time_effect_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column rate_effect_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: fe48f709-d0e2-46bc-bd33-26d4ad9b05c8
 		summarizeBy: sum
 		sourceColumn: rate_effect_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column other_effect_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: 3ac22034-867a-410c-8de6-8bc76cc8f3c4
 		summarizeBy: sum
 		sourceColumn: other_effect_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column time_variance_hours
-		dataType: decimal
+		dataType: double
 		lineageTag: bca4f939-3dab-48e3-8b09-bb11ec024910
 		summarizeBy: sum
 		sourceColumn: time_variance_hours
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column time_overrun_pct
-		dataType: decimal
+		dataType: double
 		lineageTag: cfb74df0-bc92-4abe-83a9-b1823b2bb0df
 		summarizeBy: sum
 		sourceColumn: time_overrun_pct
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column actual_minus_afe_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: de336b9c-3089-45a7-991d-b5d2e04145b0
 		summarizeBy: sum
 		sourceColumn: actual_minus_afe_usd
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fact_phase_performance = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_phase_performance"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","drillship_id","sequence_in_campaign","planned_start_date","planned_end_date","planned_hours_p10","planned_hours_p50","planned_hours_p90","actual_hours","npt_hours","actual_start_ts_utc","actual_end_ts_utc","afe_usd","wce_latest_usd","actual_cost_usd","cost_variance_usd","time_effect_usd","rate_effect_usd","other_effect_usd","time_variance_hours","time_overrun_pct","actual_minus_afe_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_phase_performance"]}[Data], R = Table.SelectColumns(T,{"well_id","phase_code","drillship_id","sequence_in_campaign","planned_start_date","planned_end_date","planned_hours_p10","planned_hours_p50","planned_hours_p90","actual_hours","npt_hours","actual_start_ts_utc","actual_end_ts_utc","afe_usd","wce_latest_usd","actual_cost_usd","cost_variance_usd","time_effect_usd","rate_effect_usd","other_effect_usd","time_variance_hours","time_overrun_pct","actual_minus_afe_usd"}) in R
 

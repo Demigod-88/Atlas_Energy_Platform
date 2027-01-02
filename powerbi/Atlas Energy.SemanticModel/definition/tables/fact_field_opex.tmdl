@@ -12,7 +12,12 @@ table fact_field_opex
 		dataType: dateTime
 		formatString: yyyy-MM-dd
 		lineageTag: d4e110bf-15cd-4bd6-95f0-e9ba9ef386a4
+		summarizeBy: none
 		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column cost_category
 		dataType: string
@@ -21,12 +26,16 @@ table fact_field_opex
 		sourceColumn: cost_category
 
 	column opex_usd
-		dataType: decimal
+		dataType: double
 		lineageTag: c20fa7e9-1bd5-44f3-879e-28dde4afe66e
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: opex_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition fact_field_opex = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="fact_field_opex"]}[Data], R = Table.SelectColumns(T,{"field_id","month","cost_category","opex_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="fact_field_opex"]}[Data], R = Table.SelectColumns(T,{"field_id","month","cost_category","opex_usd"}) in R
 

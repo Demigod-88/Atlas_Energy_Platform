@@ -31,13 +31,15 @@ table dim_drillship
 		sourceColumn: contractor
 
 	column dayrate_usd
-		dataType: decimal
+		dataType: double
 		formatString: $#,0
 		lineageTag: 51d8d434-d804-4312-b559-53c775b0f970
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: dayrate_usd
+
+		annotation SummarizationSetBy = Automatic
 
 	partition dim_drillship = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T0 = S{[Schema="gold",Item="dim_drillship"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"drillship_id","drillship_name","build_year","water_depth_rating_m","contractor","dayrate_usd"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T0 = S{[Schema="gold",Item="dim_drillship"]}[Data], T = Table.SelectRows(T0, each [is_current] = true), R = Table.SelectColumns(T,{"drillship_id","drillship_name","build_year","water_depth_rating_m","contractor","dayrate_usd"}) in R
 

@@ -32,5 +32,5 @@ table dim_phase
 
 	partition dim_phase = m
 		mode: import
-		source = let S = PostgreSQL.Database(PgServer, PgDatabase), T = S{[Schema="gold",Item="dim_phase"]}[Data], R = Table.SelectColumns(T,{"phase_code","phase_name","category","sequence_no","applies_to_types"}) in R
+		source = let S = PostgreSQL.Database("localhost:5432", "atlas"), T = S{[Schema="gold",Item="dim_phase"]}[Data], R = Table.SelectColumns(T,{"phase_code","phase_name","category","sequence_no","applies_to_types"}) in R
 
